@@ -33,10 +33,13 @@ PDTA    EQU 60h                 ; DOS's DTA (128 bytes)
 PBIOS   EQU 100h                ; BIOS jump table, (0001h) = P+103h
 PSTK    EQU 200h                ; 8086 stack (DOS uses about 26 bytes)
 PSIZE   EQU 200h
-NBUF    EQU 8                   ; records in BUF
+NBUF    EQU 6                   ; records in BUF (6: room for RABUF)
 
         ORG ENDBIOS
-T_CPM:  LD HL,REGS              ; CPM.COM's 8086 state, for DOSCALL and
+T_CPM:  LD HL,RAHEAD            ; the BIOS's sector reads through RAHEAD
+        LD (SIOCALL+1),HL
+        CALL RAOFF
+        LD HL,REGS              ; CPM.COM's 8086 state, for DOSCALL and
         LD DE,SAVREG            ; the return
         LD BC,42
         LDIR
@@ -152,6 +155,8 @@ TC4:    LD (HL),0
 ; warm boot: DOS back, CPM.COM's registers, return from the trap
 CPEXIT: LD SP,(SHIMSP)
         CALL FLUSH
+        LD HL,SECTIO            ; the BIOS as it was
+        LD (SIOCALL+1),HL
         CALL XCHGA
         LD HL,SAVREG
         LD DE,REGS
@@ -271,7 +276,7 @@ RETA:   LD L,A
         LD H,0
         RET
 
-F_CIN:  CALL GETKEY
+F_CIN:  CALL KGET
         PUSH AF
         CP 20h
         CALL NC,OUTCH
@@ -303,10 +308,10 @@ F_DIO:  LD A,E
         LD A,E
         CALL CONOUT
         JR F_ZERO
-DIO1:   CALL PEEKEY
+DIO1:   CALL KPEEK
         LD A,0
         JR NC,RETA
-        CALL GETKEY
+        CALL KGET
         JR RETA
 
 F_GIOB: LD A,(0003h)
@@ -323,7 +328,7 @@ F_PRT:  LD A,(DE)
         INC DE
         JR F_PRT
 
-F_CST:  CALL PEEKEY
+F_CST:  CALL KPEEK
         LD A,0
         JR NC,RETA
         DEC A
@@ -332,13 +337,15 @@ F_CST:  CALL PEEKEY
 F_VER:  LD HL,0022h
         RET
 
-F_RST:  CALL FLUSH
+F_RST:  CALL RAOFF
+        CALL FLUSH
         LD HL,0080h
         LD (DMAADR),HL
         LD A,0Dh
         CALL DOSX
         LD E,0
-F_SEL:  PUSH DE
+F_SEL:  CALL RAOFF
+        PUSH DE
         CALL FLUSH
         POP DE
         LD A,E
@@ -370,7 +377,7 @@ F_RDL:  EX DE,HL
         PUSH HL                 ; -> count
         LD B,0
 RL1:    PUSH BC
-        CALL GETKEY
+        CALL KGET
         POP BC
         POP HL
         PUSH HL
@@ -505,20 +512,8 @@ FF4:    LD DE,PFCB
         CALL DOSX
         LD (FRES),A
         CALL SCRFCB
-        CALL FBACK
-        LD A,(CPFN)             ; an open: its directory entry at the DMA
-        CP 15
-        JR NZ,FF5
-        LD A,(FRES)
-        OR A
-        JR NZ,FF5
-        LD HL,(UFCB)
-        LD DE,15
-        ADD HL,DE
-        LD A,(HL)
-        LD HL,(UFCB)
-        INC HL
-        CALL DIRENT
+        CALL FBACK              ; (an open leaves the DMA alone, as CP/M's
+                                ; BDOS does: TMX COBOL's pass 2 has data there)
 FF5:    LD A,(CPFN)             ; a random read: the record to the DMA
         CP 33
         JR NZ,FR5
@@ -1129,7 +1124,7 @@ FS1:    LD DE,PSRCH
         JP F_ZERO
 
 ; DIRENT: a CP/M directory record at the DMA, as CP/M's BDOS leaves it
-; after a search or an open: entry 0 is user 0, the name at HL, RC = A,
+; after a search (not after an open): entry 0 is user 0, the name at HL, RC = A,
 ; no allocation; entries 1-3 unused (E5h)
 DIRENT: PUSH AF
         PUSH HL
@@ -1169,7 +1164,7 @@ B_CONST:
         PUSH BC
         PUSH DE
         PUSH HL
-        CALL PEEKEY
+        CALL KPEEK
         LD A,0
         JR NC,BC1
         DEC A
@@ -1181,7 +1176,7 @@ B_CONIN:
         PUSH BC
         PUSH DE
         PUSH HL
-        CALL GETKEY
+        CALL KGET
         JR BC1
 B_CONOUT:
         PUSH BC
@@ -1225,6 +1220,95 @@ DPB:    DW 72                   ; SPT: 128-byte records per track
         DW 16,0                 ; CKS OFF
 ALLOCV: DS 23
 
+; ---- read-ahead. While a program runs, the BIOS's DLOOP calls RAHEAD
+; instead of SECTIO (SIOCALL). DOS reads one sector at a time, about 50 ms
+; apart, and the next one has passed the head by then: a whole turn lost.
+; So a read also reads the sector after it on the track into RABUF while
+; it passes (2:1 interleave: 2 sectors on), and a read of that sector
+; takes it from there. A write to it, a key read (the disk may have been
+; changed), disk reset and select disk drop it.
+RAHEAD: LD A,(DWRITE)
+        OR A
+        JR NZ,RAW
+        CALL RAHIT
+        JR NZ,RAMISS
+        LD HL,RABUF             ; the sector read ahead
+        LD DE,(DADDR)
+        LD BC,256
+        LDIR
+        XOR A                   ; Z: done
+        LD (RAVAL),A
+        RET
+RAMISS: CALL SECTIO
+        RET NZ
+        LD HL,(R_DX)            ; HL = sector MOD 18 - 18
+        LD DE,-SPT
+RA1:    ADD HL,DE
+        JR C,RA1
+        LD A,L
+        ADD A,SPT+1             ; the next one's place in the track
+        CP SPT
+        JR NC,RADONE            ; on the next track: no
+        LD E,A
+        LD D,0
+        LD HL,SKEW
+        ADD HL,DE
+        LD A,(DSEC)
+        LD B,A
+        LD A,(HL)
+        LD (DSEC),A
+        LD HL,(DADDR)
+        PUSH HL
+        PUSH BC
+        LD HL,RABUF
+        LD (DADDR),HL
+        CALL SECTIO
+        POP BC
+        POP HL
+        LD (DADDR),HL
+        LD A,B
+        LD (DSEC),A
+        JR NZ,RADONE            ; not read: no matter
+        LD HL,(R_DX)
+        INC HL
+        LD (RALOG),HL
+        LD A,(DDRIVE)
+        LD (RADRV),A
+        LD A,1
+        LD (RAVAL),A
+RADONE: XOR A
+        RET
+RAW:    CALL RAHIT              ; a write over the sector read ahead
+        CALL Z,RAOFF
+        JP SECTIO
+; RAHIT: Z = RABUF holds sector R_DX of drive DDRIVE
+RAHIT:  LD A,(RAVAL)
+        OR A
+        JR Z,RAH1
+        LD A,(DDRIVE)
+        LD HL,RADRV
+        CP (HL)
+        RET NZ
+        LD HL,(R_DX)
+        LD DE,(RALOG)
+        OR A
+        SBC HL,DE
+        RET
+RAH1:   OR 1
+        RET
+RAOFF:  PUSH AF
+        XOR A
+        LD (RAVAL),A
+        POP AF
+        RET
+KPEEK:  CALL RAOFF
+        JP PEEKEY
+KGET:   CALL RAOFF
+        JP GETKEY
+RAVAL:  DB 0
+RADRV:  DB 0
+RALOG:  DW 0
+
 ; ---- variables
 PAGE:   DW 0                    ; the P area
 SEGP:   DW 0                    ; its segment
@@ -1258,4 +1342,6 @@ BSHAD:  DS 37
 CPMEND:
 BUF     EQU $                   ; NBUF records, not in CPM.COM
 BUFEND  EQU BUF+NBUF*128
+RABUF   EQU BUFEND                ; the sector read ahead
+RAEND   EQU RABUF+256
         END

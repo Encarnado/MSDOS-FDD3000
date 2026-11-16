@@ -104,3 +104,15 @@ README ("left alone") and CPM.ASM's CHKSZ comment ("above TOP") put it elsewhere
 line 24; banner "1.17H"). The resident part sits at the top, above the memory size
 in PSP offset 2, so the swap never covers it. The README and CHKSZ are right;
 CPMZ80.ASM's header and OVERVIEW 2.6 are wrong. Comments in cpmz80.asm corrected.
+
+## 2026-11-16: the open fix and the read-ahead
+
+CPMZ80.BIN is now 2 667 bytes (header length 0A6Bh). Two source changes, both
+narrated in asm/cpmz80.asm, which reassembles byte-identical again:
+- F_FCB no longer calls DIRENT after an open (the DMA is left alone, as CP/M
+  2.2's BDOS does); DIRENT now serves searches only.
+- RAHEAD, a one-sector read-ahead below DOS: T_CPM patches the BIOS's
+  `CALL SECTIO` at SIOCALL (ED29h) to it and CPEXIT puts SECTIO back; NBUF is 6
+  (BUF FB97h-FE96h), RABUF the sector read ahead (FE97h-FF96h). Key reads go
+  through KPEEK / KGET, which drop it, as do BDOS 13 and 14.
+Addresses quoted in the findings above are those of the 2026-11-08 image.

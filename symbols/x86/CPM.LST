@@ -1,4 +1,4 @@
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-1
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-1
 
 
 
@@ -55,7 +55,7 @@
 34	                    ]	 	
 35	 	 	 	 	
 36	 	 	 	 	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-2
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-2
 
 
 
@@ -112,7 +112,7 @@
 80	 0259  A2 0105 R	 	        MOV     [DRIVE],AL
 81	 025C  8C C8	 	 	        MOV     AX,CS
 82	 025E  B1 04	 	 	        MOV     CL,4
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-3
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-3
 
 
 
@@ -169,7 +169,7 @@
 	 	 	 	 ; exchanges in multiples of 8
 126	 02C6  89 1E 0106 R	 	        MOV     [STGOFF],BX
 127	 02CA  03 1E 0103 R	 	        ADD     BX,[BASE]
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-4
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-4
 
 
 
@@ -226,7 +226,7 @@
 172	 0335  49	 	 	        DEC     CX
 173	 0336  EB F0	 	 	        JMP     SKIP
 174	 0338  E3 23	 	 	SKIPNM: JCXZ    TAILX
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-5
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-5
 
 
 
@@ -283,7 +283,7 @@
 221	 0397  0A C0	 	 	        OR      AL,AL
 222	 0399  C3	 	 	        RET
 223	 	 	 	 	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-6
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-6
 
 
 
@@ -300,859 +300,913 @@
 232	 041A	 	 	 	Z80     LABEL   BYTE
 233	 041A	 	 	 	STAGE   LABEL   BYTE
 234	                             C	        INCLUDE CPMZ80.INC
-235	 041A  CA 09 3B D8 4D EB     C	        DB      0CAH,009H,03BH,0D8H,04D
+235	 041A  6B 0A 3B D8 4D EB     C	        DB      06BH,00AH,03BH,0D8H,04D
 	 	 	 	H,0EBH,0E3H,0EBH,000H,0ECH,00EH,0ECH,02AH,0F1H,
 	 	 	 	02CH,0F1H
 236	       E3 EB 00 EC 0E EC     C	
 237	       2A F1 2C F1           C	
-238	 042A  21 00 D0 11 A7 FA     C	        DB      021H,000H,0D0H,011H,0A7
-	 	 	 	H,0FAH,001H,02AH,000H,0EDH,0B0H,008H,0F5H,0E1H,
-	 	 	 	022H,08AH
-239	       01 2A 00 ED B0 08     C	
-240	       F5 E1 22 8A           C	
-241	 043A  FA 08 2A 06 D0 22     C	        DB      0FAH,008H,02AH,006H,0D0
-	 	 	 	H,022H,07EH,0FAH,02AH,00EH,0D0H,022H,092H,0FAH,
-	 	 	 	02AH,002H
-242	       7E FA 2A 0E D0 22     C	
-243	       92 FA 2A 02           C	
-244	 044A  D0 22 80 FA 2A 0C     C	        DB      0D0H,022H,080H,0FAH,02A
-	 	 	 	H,00CH,0D0H,022H,082H,0FAH,03AH,000H,0D0H,032H,
-	 	 	 	08EH,0FAH
-245	       D0 22 82 FA 3A 00     C	
-246	       D0 32 8E FA           C	
-247	 045A  2A 04 D0 22 78 FA     C	        DB      02AH,004H,0D0H,022H,078
-	 	 	 	H,0FAH,011H,000H,002H,019H,022H,07CH,0FAH,02AH,
-	 	 	 	078H,0FAH
-248	       11 00 02 19 22 7C     C	
-249	       FA 2A 78 FA           C	
-250	 046A  06 04 CB 3C CB 1D     C	        DB      006H,004H,0CBH,03CH,0CB
-	 	 	 	H,01DH,010H,0FAH,022H,07AH,0FAH,02AH,078H,0FAH,
-	 	 	 	054H,05DH
-251	       10 FA 22 7A FA 2A     C	
-252	       78 FA 54 5D           C	
-253	 047A  13 36 00 01 FF 01     C	        DB      013H,036H,000H,001H,0FF
-	 	 	 	H,001H,0EDH,0B0H,0DDH,02AH,078H,0FAH,0DDH,036H,
-	 	 	 	006H,0C3H
-254	       ED B0 DD 2A 78 FA     C	
-255	       DD 36 06 C3           C	
-256	 048A  21 FF F2 DD 75 07     C	        DB      021H,0FFH,0F2H,0DDH,075
-	 	 	 	H,007H,0DDH,074H,008H,0DDH,036H,009H,0CDH,0DDH,
-	 	 	 	036H,00AH
-257	       DD 74 08 DD 36 09     C	
-258	       CD DD 36 0A           C	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-7
+238	 042A  21 71 FA 22 2A ED     C	        DB      021H,071H,0FAH,022H,02A
+	 	 	 	H,0EDH,0CDH,002H,0FBH,021H,000H,0D0H,011H,048H,
+	 	 	 	0FBH,001H
+239	       CD 02 FB 21 00 D0     C	
+240	       11 48 FB 01           C	
+241	 043A  2A 00 ED B0 08 F5     C	        DB      02AH,000H,0EDH,0B0H,008
+	 	 	 	H,0F5H,0E1H,022H,02BH,0FBH,008H,02AH,006H,0D0H,
+	 	 	 	022H,01FH
+242	       E1 22 2B FB 08 2A     C	
+243	       06 D0 22 1F           C	
+244	 044A  FB 2A 0E D0 22 33     C	        DB      0FBH,02AH,00EH,0D0H,022
+	 	 	 	H,033H,0FBH,02AH,002H,0D0H,022H,021H,0FBH,02AH,
+	 	 	 	00CH,0D0H
+245	       FB 2A 02 D0 22 21     C	
+246	       FB 2A 0C D0           C	
+247	 045A  22 23 FB 3A 00 D0     C	        DB      022H,023H,0FBH,03AH,000
+	 	 	 	H,0D0H,032H,02FH,0FBH,02AH,004H,0D0H,022H,019H,
+	 	 	 	0FBH,011H
+248	       32 2F FB 2A 04 D0     C	
+249	       22 19 FB 11           C	
+250	 046A  00 02 19 22 1D FB     C	        DB      000H,002H,019H,022H,01D
+	 	 	 	H,0FBH,02AH,019H,0FBH,006H,004H,0CBH,03CH,0CBH,
+	 	 	 	01DH,010H
+251	       2A 19 FB 06 04 CB     C	
+252	       3C CB 1D 10           C	
+253	 047A  FA 22 1B FB 2A 19     C	        DB      0FAH,022H,01BH,0FBH,02A
+	 	 	 	H,019H,0FBH,054H,05DH,013H,036H,000H,001H,0FFH,
+	 	 	 	001H,0EDH
+254	       FB 54 5D 13 36 00     C	
+255	       01 FF 01 ED           C	
+256	 048A  B0 DD 2A 19 FB DD     C	        DB      0B0H,0DDH,02AH,019H,0FB
+	 	 	 	H,0DDH,036H,006H,0C3H,021H,00EH,0F3H,0DDH,075H,
+	 	 	 	007H,0DDH
+257	       36 06 C3 21 0E F3     C	
+258	       DD 75 07 DD           C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-7
 
 
 
-259	 049A  21 DD 36 0B 0F DD     C	        DB      021H,0DDH,036H,00BH,00F
-	 	 	 	H,0DDH,036H,00CH,01DH,02AH,078H,0FAH,011H,000H,
-	 	 	 	001H,019H
-260	       36 0C 1D 2A 78 FA     C	
-261	       11 00 01 19           C	
-262	 04AA  EB 21 E6 F9 06 11     C	        DB      0EBH,021H,0E6H,0F9H,006
-	 	 	 	H,011H,03EH,0C3H,012H,013H,07EH,012H,023H,013H,
-	 	 	 	07EH,012H
-263	       3E C3 12 13 7E 12     C	
-264	       23 13 7E 12           C	
-265	 04BA  23 13 10 F2 3E 1A     C	        DB      023H,013H,010H,0F2H,03E
-	 	 	 	H,01AH,011H,060H,000H,0CDH,098H,0F2H,0EDH,073H,
-	 	 	 	088H,0FAH
-266	       11 60 00 CD 98 F2     C	
-267	       ED 73 88 FA           C	
-268	 04CA  CD 53 F2 2A 7E FA     C	        DB      0CDH,053H,0F2H,02AH,07E
-	 	 	 	H,0FAH,011H,000H,001H,0EDH,04BH,080H,0FAH,078H,
-	 	 	 	0B1H,028H
-269	       11 00 01 ED 4B 80     C	
-270	       FA 78 B1 28           C	
-271	 04DA  02 ED B0 21 00 00     C	        DB      002H,0EDH,0B0H,021H,000
-	 	 	 	H,000H,045H,036H,000H,02CH,010H,0FBH,03EH,0C3H,
-	 	 	 	032H,000H
-272	       45 36 00 2C 10 FB     C	
-273	       3E C3 32 00           C	
-274	 04EA  00 32 05 00 2A 78     C	        DB      000H,032H,005H,000H,02A
-	 	 	 	H,078H,0FAH,011H,003H,001H,019H,022H,001H,000H,
-	 	 	 	02AH,078H
-275	       FA 11 03 01 19 22     C	
-276	       01 00 2A 78           C	
-277	 04FA  FA 11 06 00 19 22     C	        DB      0FAH,011H,006H,000H,019
-	 	 	 	H,022H,006H,000H,03AH,08EH,0FAH,032H,004H,000H,
-	 	 	 	02AH,07CH
-278	       06 00 3A 8E FA 32     C	
-279	       04 00 2A 7C           C	
-280	 050A  FA ED 5B 82 FA 19     C	        DB      0FAH,0EDH,05BH,082H,0FA
-	 	 	 	H,019H,011H,05CH,000H,001H,020H,000H,0EDH,0B0H,
-	 	 	 	011H,080H
-281	       11 5C 00 01 20 00     C	
-282	       ED B0 11 80           C	
-283	 051A  00 01 80 00 ED B0     C	        DB      000H,001H,080H,000H,0ED
-	 	 	 	H,0B0H,021H,080H,000H,022H,084H,0FAH,0AFH,032H,
-	 	 	 	08FH,0FAH
-284	       21 80 00 22 84 FA     C	
-285	       AF 32 8F FA           C	
-286	 052A  2A 78 FA F9 21 00     C	        DB      02AH,078H,0FAH,0F9H,021
-	 	 	 	H,000H,000H,0E5H,0C3H,000H,001H,0EDH,07BH,088H,
-	 	 	 	0FAH,0CDH
-287	       00 E5 C3 00 01 ED     C	
-288	       7B 88 FA CD           C	
-289	 053A  A9 F7 CD 53 F2 21     C	        DB      0A9H,0F7H,0CDH,053H,0F2
-	 	 	 	H,021H,0A7H,0FAH,011H,000H,0D0H,001H,02AH,000H,
-	 	 	 	0EDH,0B0H
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-8
+259	 049A  74 08 DD 36 09 CD     C	        DB      074H,008H,0DDH,036H,009
+	 	 	 	H,0CDH,0DDH,036H,00AH,021H,0DDH,036H,00BH,00FH,
+	 	 	 	0DDH,036H
+260	       DD 36 0A 21 DD 36     C	
+261	       0B 0F DD 36           C	
+262	 04AA  0C 1D 2A 19 FB 11     C	        DB      00CH,01DH,02AH,019H,0FB
+	 	 	 	H,011H,000H,001H,019H,0EBH,021H,0DFH,0F9H,006H,
+	 	 	 	011H,03EH
+263	       00 01 19 EB 21 DF     C	
+264	       F9 06 11 3E           C	
+265	 04BA  C3 12 13 7E 12 23     C	        DB      0C3H,012H,013H,07EH,012
+	 	 	 	H,023H,013H,07EH,012H,023H,013H,010H,0F2H,03EH,
+	 	 	 	01AH,011H
+266	       13 7E 12 23 13 10     C	
+267	       F2 3E 1A 11           C	
+268	 04CA  60 00 CD A7 F2 ED     C	        DB      060H,000H,0CDH,0A7H,0F2
+	 	 	 	H,0EDH,073H,029H,0FBH,0CDH,062H,0F2H,02AH,01FH,
+	 	 	 	0FBH,011H
+269	       73 29 FB CD 62 F2     C	
+270	       2A 1F FB 11           C	
+271	 04DA  00 01 ED 4B 21 FB     C	        DB      000H,001H,0EDH,04BH,021
+	 	 	 	H,0FBH,078H,0B1H,028H,002H,0EDH,0B0H,021H,000H,
+	 	 	 	000H,045H
+272	       78 B1 28 02 ED B0     C	
+273	       21 00 00 45           C	
+274	 04EA  36 00 2C 10 FB 3E     C	        DB      036H,000H,02CH,010H,0FB
+	 	 	 	H,03EH,0C3H,032H,000H,000H,032H,005H,000H,02AH,
+	 	 	 	019H,0FBH
+275	       C3 32 00 00 32 05     C	
+276	       00 2A 19 FB           C	
+277	 04FA  11 03 01 19 22 01     C	        DB      011H,003H,001H,019H,022
+	 	 	 	H,001H,000H,02AH,019H,0FBH,011H,006H,000H,019H,
+	 	 	 	022H,006H
+278	       00 2A 19 FB 11 06     C	
+279	       00 19 22 06           C	
+280	 050A  00 3A 2F FB 32 04     C	        DB      000H,03AH,02FH,0FBH,032
+	 	 	 	H,004H,000H,02AH,01DH,0FBH,0EDH,05BH,023H,0FBH,
+	 	 	 	019H,011H
+281	       00 2A 1D FB ED 5B     C	
+282	       23 FB 19 11           C	
+283	 051A  5C 00 01 20 00 ED     C	        DB      05CH,000H,001H,020H,000
+	 	 	 	H,0EDH,0B0H,011H,080H,000H,001H,080H,000H,0EDH,
+	 	 	 	0B0H,021H
+284	       B0 11 80 00 01 80     C	
+285	       00 ED B0 21           C	
+286	 052A  80 00 22 25 FB AF     C	        DB      080H,000H,022H,025H,0FB
+	 	 	 	H,0AFH,032H,030H,0FBH,02AH,019H,0FBH,0F9H,021H,
+	 	 	 	000H,000H
+287	       32 30 FB 2A 19 FB     C	
+288	       F9 21 00 00           C	
+289	 053A  E5 C3 00 01 ED 7B     C	        DB      0E5H,0C3H,000H,001H,0ED
+	 	 	 	H,07BH,029H,0FBH,0CDH,0A2H,0F7H,021H,06CH,0EDH,
+	 	 	 	022H,02AH
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-8
 
 
 
-290	       A7 FA 11 00 D0 01     C	
-291	       2A 00 ED B0           C	
-292	 054A  2A 8A FA E5 F1 08     C	        DB      02AH,08AH,0FAH,0E5H,0F1
-	 	 	 	H,008H,0C9H,0EDH,04BH,07EH,0FAH,018H,004H,0EDH,
-	 	 	 	04BH,092H
-293	       C9 ED 4B 7E FA 18     C	
-294	       04 ED 4B 92           C	
-295	 055A  FA 21 00 00 ED 5B     C	        DB      0FAH,021H,000H,000H,0ED
-	 	 	 	H,05BH,07CH,0FAH,01AH,0EDH,0A0H,02BH,077H,023H,
-	 	 	 	01AH,0EDH
-296	       7C FA 1A ED A0 2B     C	
-297	       77 23 1A ED           C	
-298	 056A  A0 2B 77 23 1A ED     C	        DB      0A0H,02BH,077H,023H,01A
-	 	 	 	H,0EDH,0A0H,02BH,077H,023H,01AH,0EDH,0A0H,02BH,
-	 	 	 	077H,023H
-299	       A0 2B 77 23 1A ED     C	
-300	       A0 2B 77 23           C	
-301	 057A  1A ED A0 2B 77 23     C	        DB      01AH,0EDH,0A0H,02BH,077
-	 	 	 	H,023H,01AH,0EDH,0A0H,02BH,077H,023H,01AH,0EDH,
-	 	 	 	0A0H,02BH
-302	       1A ED A0 2B 77 23     C	
-303	       1A ED A0 2B           C	
-304	 058A  77 23 1A ED A0 2B     C	        DB      077H,023H,01AH,0EDH,0A0
-	 	 	 	H,02BH,077H,023H,0EAH,064H,0F2H,0C9H,0EDH,073H,
-	 	 	 	02AH,0F1H
-305	       77 23 EA 64 F2 C9     C	
-306	       ED 73 2A F1           C	
-307	 059A  F5 D5 21 A7 FA 11     C	        DB      0F5H,0D5H,021H,0A7H,0FA
-	 	 	 	H,011H,000H,0D0H,001H,02AH,000H,0EDH,0B0H,0D1H,
-	 	 	 	0F1H,032H
-308	       00 D0 01 2A 00 ED     C	
-309	       B0 D1 F1 32           C	
-310	 05AA  01 D0 ED 53 04 D0     C	        DB      001H,0D0H,0EDH,053H,004
-	 	 	 	H,0D0H,02AH,07AH,0FAH,022H,010H,0D0H,022H,012H,
-	 	 	 	0D0H,022H
-311	       2A 7A FA 22 10 D0     C	
-312	       22 12 D0 22           C	
-313	 05BA  14 D0 22 16 D0 2A     C	        DB      014H,0D0H,022H,016H,0D0
-	 	 	 	H,02AH,078H,0FAH,022H,018H,0D0H,022H,01AH,0D0H,
-	 	 	 	022H,01CH
-314	       78 FA 22 18 D0 22     C	
-315	       1A D0 22 1C           C	
-316	 05CA  D0 22 1E D0 22 20     C	        DB      0D0H,022H,01EH,0D0H,022
-	 	 	 	H,020H,0D0H,022H,022H,0D0H,011H,009H,000H,019H,
-	 	 	 	044H,04DH
-317	       D0 22 22 D0 11 09     C	
-318	       00 19 44 4D           C	
-319	 05DA  21 00 02 22 08 D0     C	        DB      021H,000H,002H,022H,008
-	 	 	 	H,0D0H,02AH,08AH,0FAH,0E5H,0F1H,008H,0DDH,021H,
-	 	 	 	03BH,0D8H
-320	       2A 8A FA E5 F1 08     C	
-321	       DD 21 3B D8           C	
-322	 05EA  DD E9 F5 D5 CD 59     C	        DB      0DDH,0E9H,0F5H,0D5H,0CD
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-9
+290	       29 FB CD A2 F7 21     C	
+291	       6C ED 22 2A           C	
+292	 054A  ED CD 62 F2 21 48     C	        DB      0EDH,0CDH,062H,0F2H,021
+	 	 	 	H,048H,0FBH,011H,000H,0D0H,001H,02AH,000H,0EDH,
+	 	 	 	0B0H,02AH
+293	       FB 11 00 D0 01 2A     C	
+294	       00 ED B0 2A           C	
+295	 055A  2B FB E5 F1 08 C9     C	        DB      02BH,0FBH,0E5H,0F1H,008
+	 	 	 	H,0C9H,0EDH,04BH,01FH,0FBH,018H,004H,0EDH,04BH,
+	 	 	 	033H,0FBH
+296	       ED 4B 1F FB 18 04     C	
+297	       ED 4B 33 FB           C	
+298	 056A  21 00 00 ED 5B 1D     C	        DB      021H,000H,000H,0EDH,05B
+	 	 	 	H,01DH,0FBH,01AH,0EDH,0A0H,02BH,077H,023H,01AH,
+	 	 	 	0EDH,0A0H
+299	       FB 1A ED A0 2B 77     C	
+300	       23 1A ED A0           C	
+301	 057A  2B 77 23 1A ED A0     C	        DB      02BH,077H,023H,01AH,0ED
+	 	 	 	H,0A0H,02BH,077H,023H,01AH,0EDH,0A0H,02BH,077H,
+	 	 	 	023H,01AH
+302	       2B 77 23 1A ED A0     C	
+303	       2B 77 23 1A           C	
+304	 058A  ED A0 2B 77 23 1A     C	        DB      0EDH,0A0H,02BH,077H,023
+	 	 	 	H,01AH,0EDH,0A0H,02BH,077H,023H,01AH,0EDH,0A0H,
+	 	 	 	02BH,077H
+305	       ED A0 2B 77 23 1A     C	
+306	       ED A0 2B 77           C	
+307	 059A  23 1A ED A0 2B 77     C	        DB      023H,01AH,0EDH,0A0H,02B
+	 	 	 	H,077H,023H,0EAH,073H,0F2H,0C9H,0EDH,073H,02AH,
+	 	 	 	0F1H,0F5H
+308	       23 EA 73 F2 C9 ED     C	
+309	       73 2A F1 F5           C	
+310	 05AA  D5 21 48 FB 11 00     C	        DB      0D5H,021H,048H,0FBH,011
+	 	 	 	H,000H,0D0H,001H,02AH,000H,0EDH,0B0H,0D1H,0F1H,
+	 	 	 	032H,001H
+311	       D0 01 2A 00 ED B0     C	
+312	       D1 F1 32 01           C	
+313	 05BA  D0 ED 53 04 D0 2A     C	        DB      0D0H,0EDH,053H,004H,0D0
+	 	 	 	H,02AH,01BH,0FBH,022H,010H,0D0H,022H,012H,0D0H,
+	 	 	 	022H,014H
+314	       1B FB 22 10 D0 22     C	
+315	       12 D0 22 14           C	
+316	 05CA  D0 22 16 D0 2A 19     C	        DB      0D0H,022H,016H,0D0H,02A
+	 	 	 	H,019H,0FBH,022H,018H,0D0H,022H,01AH,0D0H,022H,
+	 	 	 	01CH,0D0H
+317	       FB 22 18 D0 22 1A     C	
+318	       D0 22 1C D0           C	
+319	 05DA  22 1E D0 22 20 D0     C	        DB      022H,01EH,0D0H,022H,020
+	 	 	 	H,0D0H,022H,022H,0D0H,011H,009H,000H,019H,044H,
+	 	 	 	04DH,021H
+320	       22 22 D0 11 09 00     C	
+321	       19 44 4D 21           C	
+322	 05EA  00 02 22 08 D0 2A     C	        DB      000H,002H,022H,008H,0D0
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-9
 
 
 
-	 	 	 	H,059H,0F2H,0D1H,0F1H,0CDH,098H,0F2H,0CDH,059H,
-	 	 	 	0F2H,03AH
-323	       F2 D1 F1 CD 98 F2     C	
-324	       CD 59 F2 3A           C	
-325	 05FA  00 D0 C9 ED 73 86     C	        DB      000H,0D0H,0C9H,0EDH,073
-	 	 	 	H,086H,0FAH,0EDH,07BH,088H,0FAH,021H,000H,000H,
-	 	 	 	079H,0FEH
-326	       FA ED 7B 88 FA 21     C	
-327	       00 00 79 FE           C	
-328	 060A  29 30 0F 6F 29 D5     C	        DB      029H,030H,00FH,06FH,029
-	 	 	 	H,0D5H,011H,025H,0F3H,019H,0D1H,07EH,023H,066H,
-	 	 	 	06FH,0CDH
-329	       11 25 F3 19 D1 7E     C	
-330	       23 66 6F CD           C	
-331	 061A  4D EB 7D 44 ED 7B     C	        DB      04DH,0EBH,07DH,044H,0ED
-	 	 	 	H,07BH,086H,0FAH,0C9H,037H,0F2H,07CH,0F3H,08FH,
-	 	 	 	0F3H,095H
-332	       86 FA C9 37 F2 7C     C	
-333	       F3 8F F3 95           C	
-334	 062A  F3 9A F3 A0 F3 A6     C	        DB      0F3H,09AH,0F3H,0A0H,0F3
-	 	 	 	H,0A6H,0F3H,0BFH,0F3H,0C4H,0F3H,0CAH,0F3H,020H,
-	 	 	 	0F4H,0D5H
-335	       F3 BF F3 C4 F3 CA     C	
-336	       F3 20 F4 D5           C	
-337	 063A  F3 DF F3 E3 F3 F3     C	        DB      0F3H,0DFH,0F3H,0E3H,0F3
-	 	 	 	H,0F3H,0F3H,0CFH,0F4H,0CFH,0F4H,067H,0F9H,067H,
-	 	 	 	0F9H,0CFH
-338	       F3 CF F4 CF F4 67     C	
-339	       F9 67 F9 CF           C	
-340	 064A  F4 98 F5 F0 F6 CF     C	        DB      0F4H,098H,0F5H,0F0H,0F6
-	 	 	 	H,0CFH,0F4H,0CFH,0F4H,007H,0F4H,00BH,0F4H,011H,
+	 	 	 	H,02AH,02BH,0FBH,0E5H,0F1H,008H,0DDH,021H,03BH,
+	 	 	 	0D8H,0DDH
+323	       2B FB E5 F1 08 DD     C	
+324	       21 3B D8 DD           C	
+325	 05FA  E9 F5 D5 CD 68 F2     C	        DB      0E9H,0F5H,0D5H,0CDH,068
+	 	 	 	H,0F2H,0D1H,0F1H,0CDH,0A7H,0F2H,0CDH,068H,0F2H,
+	 	 	 	03AH,000H
+326	       D1 F1 CD A7 F2 CD     C	
+327	       68 F2 3A 00           C	
+328	 060A  D0 C9 ED 73 27 FB     C	        DB      0D0H,0C9H,0EDH,073H,027
+	 	 	 	H,0FBH,0EDH,07BH,029H,0FBH,021H,000H,000H,079H,
+	 	 	 	0FEH,029H
+329	       ED 7B 29 FB 21 00     C	
+330	       00 79 FE 29           C	
+331	 061A  30 0F 6F 29 D5 11     C	        DB      030H,00FH,06FH,029H,0D5
+	 	 	 	H,011H,034H,0F3H,019H,0D1H,07EH,023H,066H,06FH,
+	 	 	 	0CDH,04DH
+332	       34 F3 19 D1 7E 23     C	
+333	       66 6F CD 4D           C	
+334	 062A  EB 7D 44 ED 7B 27     C	        DB      0EBH,07DH,044H,0EDH,07B
+	 	 	 	H,027H,0FBH,0C9H,040H,0F2H,08BH,0F3H,09EH,0F3H,
+	 	 	 	0A4H,0F3H
+335	       FB C9 40 F2 8B F3     C	
+336	       9E F3 A4 F3           C	
+337	 063A  A9 F3 AF F3 B5 F3     C	        DB      0A9H,0F3H,0AFH,0F3H,0B5
+	 	 	 	H,0F3H,0CEH,0F3H,0D3H,0F3H,0D9H,0F3H,035H,0F4H,
+	 	 	 	0E4H,0F3H
+338	       CE F3 D3 F3 D9 F3     C	
+339	       35 F4 E4 F3           C	
+340	 064A  EE F3 F2 F3 05 F4     C	        DB      0EEH,0F3H,0F2H,0F3H,005
+	 	 	 	H,0F4H,0E4H,0F4H,0E4H,0F4H,060H,0F9H,060H,0F9H,
+	 	 	 	0E4H,0F4H
+341	       E4 F4 E4 F4 60 F9     C	
+342	       60 F9 E4 F4           C	
+343	 065A  91 F5 E9 F6 E4 F4     C	        DB      091H,0F5H,0E9H,0F6H,0E4
+	 	 	 	H,0F4H,0E4H,0F4H,01CH,0F4H,020H,0F4H,026H,0F4H,
+	 	 	 	02DH,0F4H
+344	       E4 F4 1C F4 20 F4     C	
+345	       26 F4 2D F4           C	
+346	 066A  86 F3 86 F3 86 F3     C	        DB      086H,0F3H,086H,0F3H,086
+	 	 	 	H,0F3H,031H,0F4H,086H,0F3H,09BH,0F5H,0F3H,0F6H,
+	 	 	 	0E4H,0F4H
+347	       31 F4 86 F3 9B F5     C	
+348	       F3 F6 E4 F4           C	
+349	 067A  E4 F4 86 F3 86 F3     C	        DB      0E4H,0F4H,086H,0F3H,086
+	 	 	 	H,0F3H,086H,0F3H,0F3H,0F6H,0AFH,06FH,026H,000H,
+	 	 	 	0C9H,0CDH
+350	       86 F3 F3 F6 AF 6F     C	
+351	       26 00 C9 CD           C	
+352	 068A  0F FB F5 FE 20 D4     C	        DB      00FH,0FBH,0F5H,0FEH,020
+	 	 	 	H,0D4H,0A8H,0F4H,0F1H,0F5H,0FEH,00DH,0CCH,0A8H,
+	 	 	 	0F4H,0F1H
+353	       A8 F4 F1 F5 FE 0D     C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-10
+
+
+
+354	       CC A8 F4 F1           C	
+355	 069A  18 E9 7B CD A8 F4     C	        DB      018H,0E9H,07BH,0CDH,0A8
+	 	 	 	H,0F4H,018H,0E2H,0CDH,062H,0D0H,018H,0DEH,07BH,
+	 	 	 	0CDH,042H
+356	       18 E2 CD 62 D0 18     C	
+357	       DE 7B CD 42           C	
+358	 06AA  D0 18 D7 7B CD 3E     C	        DB      0D0H,018H,0D7H,07BH,0CD
+	 	 	 	H,03EH,0D0H,018H,0D1H,07BH,03CH,028H,009H,03CH,
+	 	 	 	028H,028H
+359	       D0 18 D1 7B 3C 28     C	
+360	       09 3C 28 28           C	
+361	 06BA  7B CD 0E EC 18 C4     C	        DB      07BH,0CDH,00EH,0ECH,018
+	 	 	 	H,0C4H,0CDH,009H,0FBH,03EH,000H,030H,0BEH,0CDH,
+	 	 	 	00FH,0FBH
+362	       CD 09 FB 3E 00 30     C	
+363	       BE CD 0F FB           C	
+364	 06CA  18 B9 3A 03 00 18     C	        DB      018H,0B9H,03AH,003H,000
+	 	 	 	H,018H,0B4H,07BH,032H,003H,000H,018H,0ADH,01AH,
+	 	 	 	0FEH,024H
+365	       B4 7B 32 03 00 18     C	
+366	       AD 1A FE 24           C	
+367	 06DA  28 A8 CD A8 F4 13     C	        DB      028H,0A8H,0CDH,0A8H,0F4
+	 	 	 	H,013H,018H,0F5H,0CDH,009H,0FBH,03EH,000H,030H,
+	 	 	 	09CH,03DH
+368	       18 F5 CD 09 FB 3E     C	
+369	       00 30 9C 3D           C	
+370	 06EA  18 99 21 22 00 C9     C	        DB      018H,099H,021H,022H,000
+	 	 	 	H,0C9H,0CDH,002H,0FBH,0CDH,0A2H,0F7H,021H,080H,
+	 	 	 	000H,022H
+371	       CD 02 FB CD A2 F7     C	
+372	       21 80 00 22           C	
+373	 06FA  25 FB 3E 0D CD FD     C	        DB      025H,0FBH,03EH,00DH,0CD
+	 	 	 	H,0FDH,0F2H,01EH,000H,0CDH,002H,0FBH,0D5H,0CDH,
+	 	 	 	0A2H,0F7H
+374	       F2 1E 00 CD 02 FB     C	
+375	       D5 CD A2 F7           C	
+376	 070A  D1 7B 32 2F FB 32     C	        DB      0D1H,07BH,032H,02FH,0FB
+	 	 	 	H,032H,004H,000H,03EH,00EH,0CDH,0FDH,0F2H,0C3H,
+	 	 	 	086H,0F3H
+377	       04 00 3E 0E CD FD     C	
+378	       F2 C3 86 F3           C	
+379	 071A  21 03 00 C9 3A 2F     C	        DB      021H,003H,000H,0C9H,03A
+	 	 	 	H,02FH,0FBH,0C3H,087H,0F3H,0EDH,053H,025H,0FBH,
+	 	 	 	0C3H,086H
+380	       FB C3 87 F3 ED 53     C	
+381	       25 FB C3 86           C	
+382	 072A  F3 21 5A FA C9 21     C	        DB      0F3H,021H,05AH,0FAH,0C9
+	 	 	 	H,021H,04BH,0FAH,0C9H,0EBH,04EH,023H,0E5H,006H,
+	 	 	 	000H,0C5H
+383	       4B FA C9 EB 4E 23     C	
+384	       E5 06 00 C5           C	
+385	 073A  CD 0F FB C1 E1 E5     C	        DB      0CDH,00FH,0FBH,0C1H,0E1
+	 	 	 	H,0E5H,0FEH,00DH,028H,04CH,0FEH,00AH,028H,048H,
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-11
+
+
+
+	 	 	 	0FEH,008H
+386	       FE 0D 28 4C FE 0A     C	
+387	       28 48 FE 08           C	
+388	 074A  28 2C FE 7F 28 28     C	        DB      028H,02CH,0FEH,07FH,028
+	 	 	 	H,028H,0FEH,015H,028H,030H,0FEH,018H,028H,02CH,
+	 	 	 	0FEH,003H
+389	       FE 15 28 30 FE 18     C	
+390	       28 2C FE 03           C	
+391	 075A  20 07 04 05 CA 40     C	        DB      020H,007H,004H,005H,0CA
+	 	 	 	H,040H,0F2H,018H,0D6H,057H,078H,0B9H,030H,0D1H,
+	 	 	 	004H,058H
+392	       F2 18 D6 57 78 B9     C	
+393	       30 D1 04 58           C	
+394	 076A  D5 16 00 19 D1 72     C	        DB      0D5H,016H,000H,019H,0D1
+	 	 	 	H,072H,07AH,0C5H,0CDH,0A8H,0F4H,0C1H,018H,0C1H,
+	 	 	 	004H,005H
+395	       7A C5 CD A8 F4 C1     C	
+396	       18 C1 04 05           C	
+397	 077A  28 BD 05 C5 CD 9C     C	        DB      028H,0BDH,005H,0C5H,0CD
+	 	 	 	H,09CH,0F4H,0C1H,018H,0B5H,004H,005H,028H,0B1H,
+	 	 	 	005H,0C5H
+398	       F4 C1 18 B5 04 05     C	
+399	       28 B1 05 C5           C	
+400	 078A  CD 9C F4 C1 18 F4     C	        DB      0CDH,09CH,0F4H,0C1H,018
+	 	 	 	H,0F4H,0E1H,070H,03EH,00DH,0CDH,0A8H,0F4H,0C3H,
+	 	 	 	086H,0F3H
+401	       E1 70 3E 0D CD A8     C	
+402	       F4 C3 86 F3           C	
+403	 079A  3E 08 CD A8 F4 3E     C	        DB      03EH,008H,0CDH,0A8H,0F4
+	 	 	 	H,03EH,020H,0CDH,0A8H,0F4H,03EH,008H,0C5H,0D5H,
+	 	 	 	0E5H,0FEH
+404	       20 CD A8 F4 3E 08     C	
+405	       C5 D5 E5 FE           C	
+406	 07AA  09 20 0E 3E 20 CD     C	        DB      009H,020H,00EH,03EH,020
+	 	 	 	H,0CDH,0C4H,0F4H,03AH,030H,0FBH,0E6H,007H,020H,
 	 	 	 	0F4H,018H
-341	       F4 CF F4 07 F4 0B     C	
-342	       F4 11 F4 18           C	
-343	 065A  F4 77 F3 77 F3 77     C	        DB      0F4H,077H,0F3H,077H,0F3
-	 	 	 	H,077H,0F3H,01CH,0F4H,077H,0F3H,0A2H,0F5H,0FAH,
-	 	 	 	0F6H,0CFH
-344	       F3 1C F4 77 F3 A2     C	
-345	       F5 FA F6 CF           C	
-346	 066A  F4 CF F4 77 F3 77     C	        DB      0F4H,0CFH,0F4H,077H,0F3
-	 	 	 	H,077H,0F3H,077H,0F3H,0FAH,0F6H,0AFH,06FH,026H,
-	 	 	 	000H,0C9H
-347	       F3 77 F3 FA F6 AF     C	
-348	       6F 26 00 C9           C	
-349	 067A  CD 00 EC F5 FE 20     C	        DB      0CDH,000H,0ECH,0F5H,0FE
-	 	 	 	H,020H,0D4H,093H,0F4H,0F1H,0F5H,0FEH,00DH,0CCH,
-	 	 	 	093H,0F4H
-350	       D4 93 F4 F1 F5 FE     C	
-351	       0D CC 93 F4           C	
-352	 068A  F1 18 E9 7B CD 93     C	        DB      0F1H,018H,0E9H,07BH,0CD
-	 	 	 	H,093H,0F4H,018H,0E2H,0CDH,062H,0D0H,018H,0DEH,
-	 	 	 	07BH,0CDH
-353	       F4 18 E2 CD 62 D0     C	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-10
+407	       C4 F4 3A 30 FB E6     C	
+408	       07 20 F4 18           C	
+409	 07BA  03 CD C4 F4 E1 D1     C	        DB      003H,0CDH,0C4H,0F4H,0E1
+	 	 	 	H,0D1H,0C1H,0C9H,0F5H,021H,030H,0FBH,0FEH,00DH,
+	 	 	 	028H,00BH
+410	       C1 C9 F5 21 30 FB     C	
+411	       FE 0D 28 0B           C	
+412	 07CA  FE 08 28 0B FE 20     C	        DB      0FEH,008H,028H,00BH,0FE
+	 	 	 	H,020H,038H,00CH,034H,018H,009H,036H,000H,018H,
+	 	 	 	005H,07EH
+413	       38 0C 34 18 09 36     C	
+414	       00 18 05 7E           C	
+415	 07DA  B7 28 01 35 F1 C3     C	        DB      0B7H,028H,001H,035H,0F1
+	 	 	 	H,0C3H,00EH,0ECH,0C5H,0D5H,0CDH,0A2H,0F7H,0D1H,
+	 	 	 	0C1H,0EDH
+416	       0E EC C5 D5 CD A2     C	
+417	       F7 D1 C1 ED           C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-12
 
 
 
-354	       18 DE 7B CD           C	
-355	 069A  42 D0 18 D7 7B CD     C	        DB      042H,0D0H,018H,0D7H,07B
-	 	 	 	H,0CDH,03EH,0D0H,018H,0D1H,07BH,03CH,028H,009H,
-	 	 	 	03CH,028H
-356	       3E D0 18 D1 7B 3C     C	
-357	       28 09 3C 28           C	
-358	 06AA  28 7B CD 0E EC 18     C	        DB      028H,07BH,0CDH,00EH,0EC
-	 	 	 	H,018H,0C4H,0CDH,0E3H,0EBH,03EH,000H,030H,0BEH,
-	 	 	 	0CDH,000H
-359	       C4 CD E3 EB 3E 00     C	
-360	       30 BE CD 00           C	
-361	 06BA  EC 18 B9 3A 03 00     C	        DB      0ECH,018H,0B9H,03AH,003
-	 	 	 	H,000H,018H,0B4H,07BH,032H,003H,000H,018H,0ADH,
-	 	 	 	01AH,0FEH
-362	       18 B4 7B 32 03 00     C	
-363	       18 AD 1A FE           C	
-364	 06CA  24 28 A8 CD 93 F4     C	        DB      024H,028H,0A8H,0CDH,093
-	 	 	 	H,0F4H,013H,018H,0F5H,0CDH,0E3H,0EBH,03EH,000H,
-	 	 	 	030H,09CH
-365	       13 18 F5 CD E3 EB     C	
-366	       3E 00 30 9C           C	
-367	 06DA  3D 18 99 21 22 00     C	        DB      03DH,018H,099H,021H,022
-	 	 	 	H,000H,0C9H,0CDH,0A9H,0F7H,021H,080H,000H,022H,
-	 	 	 	084H,0FAH
-368	       C9 CD A9 F7 21 80     C	
-369	       00 22 84 FA           C	
-370	 06EA  3E 0D CD EE F2 1E     C	        DB      03EH,00DH,0CDH,0EEH,0F2
-	 	 	 	H,01EH,000H,0D5H,0CDH,0A9H,0F7H,0D1H,07BH,032H,
-	 	 	 	08EH,0FAH
-371	       00 D5 CD A9 F7 D1     C	
-372	       7B 32 8E FA           C	
-373	 06FA  32 04 00 3E 0E CD     C	        DB      032H,004H,000H,03EH,00E
-	 	 	 	H,0CDH,0EEH,0F2H,0C3H,077H,0F3H,021H,003H,000H,
-	 	 	 	0C9H,03AH
-374	       EE F2 C3 77 F3 21     C	
-375	       03 00 C9 3A           C	
-376	 070A  8E FA C3 78 F3 ED     C	        DB      08EH,0FAH,0C3H,078H,0F3
-	 	 	 	H,0EDH,053H,084H,0FAH,0C3H,077H,0F3H,021H,061H,
-	 	 	 	0FAH,0C9H
-377	       53 84 FA C3 77 F3     C	
-378	       21 61 FA C9           C	
-379	 071A  21 52 FA C9 EB 4E     C	        DB      021H,052H,0FAH,0C9H,0EB
-	 	 	 	H,04EH,023H,0E5H,006H,000H,0C5H,0CDH,000H,0ECH,
-	 	 	 	0C1H,0E1H
-380	       23 E5 06 00 C5 CD     C	
-381	       00 EC C1 E1           C	
-382	 072A  E5 FE 0D 28 4C FE     C	        DB      0E5H,0FEH,00DH,028H,04C
-	 	 	 	H,0FEH,00AH,028H,048H,0FEH,008H,028H,02CH,0FEH,
-	 	 	 	07FH,028H
-383	       0A 28 48 FE 08 28     C	
-384	       2C FE 7F 28           C	
-385	 073A  28 FE 15 28 30 FE     C	        DB      028H,0FEH,015H,028H,030
-	 	 	 	H,0FEH,018H,028H,02CH,0FEH,003H,020H,007H,004H,
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-11
+418	 07EA  53 2D FB 79 32 31     C	        DB      053H,02DH,0FBH,079H,032
+	 	 	 	H,031H,0FBH,0CDH,047H,0F8H,03AH,031H,0FBH,0FEH,
+	 	 	 	00FH,028H
+419	       FB CD 47 F8 3A 31     C	
+420	       FB FE 0F 28           C	
+421	 07FA  0D FE 13 28 09 FE     C	        DB      00DH,0FEH,013H,028H,009
+	 	 	 	H,0FEH,016H,028H,005H,0FEH,017H,0C4H,065H,0F8H,
+	 	 	 	03AH,031H
+422	       16 28 05 FE 17 C4     C	
+423	       65 F8 3A 31           C	
+424	 080A  FB FE 22 28 04 FE     C	        DB      0FBH,0FEH,022H,028H,004
+	 	 	 	H,0FEH,028H,020H,003H,0CDH,072H,0F8H,03AH,031H,
+	 	 	 	0FBH,0FEH
+425	       28 20 03 CD 72 F8     C	
+426	       3A 31 FB FE           C	
+427	 081A  28 20 02 3E 22 11     C	        DB      028H,020H,002H,03EH,022
+	 	 	 	H,011H,010H,000H,0CDH,0FDH,0F2H,032H,032H,0FBH,
+	 	 	 	0CDH,05DH
+428	       10 00 CD FD F2 32     C	
+429	       32 FB CD 5D           C	
+430	 082A  F8 CD B4 F8 3A 31     C	        DB      0F8H,0CDH,0B4H,0F8H,03A
+	 	 	 	H,031H,0FBH,0FEH,021H,020H,015H,03AH,032H,0FBH,
+	 	 	 	0FEH,003H
+431	       FB FE 21 20 15 3A     C	
+432	       32 FB FE 03           C	
+433	 083A  20 07 CD 94 F8 AF     C	        DB      020H,007H,0CDH,094H,0F8
+	 	 	 	H,0AFH,032H,032H,0FBH,03AH,032H,0FBH,0B7H,0CCH,
+	 	 	 	083H,0F8H
+434	       32 32 FB 3A 32 FB     C	
+435	       B7 CC 83 F8           C	
+436	 084A  3A 31 FB FE 10 20     C	        DB      03AH,031H,0FBH,0FEH,010
+	 	 	 	H,020H,00FH,03AH,047H,0FBH,0B7H,028H,009H,0AFH,
+	 	 	 	032H,047H
+437	       0F 3A 47 FB B7 28     C	
+438	       09 AF 32 47           C	
+439	 085A  FB 3E FF C3 87 F3     C	        DB      0FBH,03EH,0FFH,0C3H,087
+	 	 	 	H,0F3H,03AH,032H,0FBH,0B7H,0CAH,087H,0F3H,0FEH,
+	 	 	 	0FFH,0CAH
+440	       3A 32 FB B7 CA 87     C	
+441	       F3 FE FF CA           C	
+442	 086A  87 F3 47 3A 31 FB     C	        DB      087H,0F3H,047H,03AH,031
+	 	 	 	H,0FBH,0FEH,021H,028H,00CH,0FEH,022H,028H,00DH,
+	 	 	 	0FEH,028H
+443	       FE 21 28 0C FE 22     C	
+444	       28 0D FE 28           C	
+445	 087A  28 09 78 C3 87 F3     C	        DB      028H,009H,078H,0C3H,087
+	 	 	 	H,0F3H,03EH,001H,0C3H,087H,0F3H,005H,03EH,002H,
+	 	 	 	0CAH,087H
+446	       3E 01 C3 87 F3 05     C	
+447	       3E 02 CA 87           C	
+448	 088A  F3 3D C3 87 F3 ED     C	        DB      0F3H,03DH,0C3H,087H,0F3
+	 	 	 	H,0EDH,053H,02DH,0FBH,0CDH,003H,0F9H,0AFH,018H,
+	 	 	 	018H,0EDH
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-13
 
 
 
-	 	 	 	005H,0CAH
-386	       18 28 2C FE 03 20     C	
-387	       07 04 05 CA           C	
-388	 074A  37 F2 18 D6 57 78     C	        DB      037H,0F2H,018H,0D6H,057
-	 	 	 	H,078H,0B9H,030H,0D1H,004H,058H,0D5H,016H,000H,
-	 	 	 	019H,0D1H
-389	       B9 30 D1 04 58 D5     C	
-390	       16 00 19 D1           C	
-391	 075A  72 7A C5 CD 93 F4     C	        DB      072H,07AH,0C5H,0CDH,093
-	 	 	 	H,0F4H,0C1H,018H,0C1H,004H,005H,028H,0BDH,005H,
-	 	 	 	0C5H,0CDH
-392	       C1 18 C1 04 05 28     C	
-393	       BD 05 C5 CD           C	
-394	 076A  87 F4 C1 18 B5 04     C	        DB      087H,0F4H,0C1H,018H,0B5
-	 	 	 	H,004H,005H,028H,0B1H,005H,0C5H,0CDH,087H,0F4H,
-	 	 	 	0C1H,018H
-395	       05 28 B1 05 C5 CD     C	
-396	       87 F4 C1 18           C	
-397	 077A  F4 E1 70 3E 0D CD     C	        DB      0F4H,0E1H,070H,03EH,00D
-	 	 	 	H,0CDH,093H,0F4H,0C3H,077H,0F3H,03EH,008H,0CDH,
-	 	 	 	093H,0F4H
-398	       93 F4 C3 77 F3 3E     C	
-399	       08 CD 93 F4           C	
-400	 078A  3E 20 CD 93 F4 3E     C	        DB      03EH,020H,0CDH,093H,0F4
-	 	 	 	H,03EH,008H,0C5H,0D5H,0E5H,0FEH,009H,020H,00EH,
-	 	 	 	03EH,020H
-401	       08 C5 D5 E5 FE 09     C	
-402	       20 0E 3E 20           C	
-403	 079A  CD AF F4 3A 8F FA     C	        DB      0CDH,0AFH,0F4H,03AH,08F
-	 	 	 	H,0FAH,0E6H,007H,020H,0F4H,018H,003H,0CDH,0AFH,
-	 	 	 	0F4H,0E1H
-404	       E6 07 20 F4 18 03     C	
-405	       CD AF F4 E1           C	
-406	 07AA  D1 C1 C9 F5 21 8F     C	        DB      0D1H,0C1H,0C9H,0F5H,021
-	 	 	 	H,08FH,0FAH,0FEH,00DH,028H,00BH,0FEH,008H,028H,
-	 	 	 	00BH,0FEH
-407	       FA FE 0D 28 0B FE     C	
-408	       08 28 0B FE           C	
-409	 07BA  20 38 0C 34 18 09     C	        DB      020H,038H,00CH,034H,018
-	 	 	 	H,009H,036H,000H,018H,005H,07EH,0B7H,028H,001H,
-	 	 	 	035H,0F1H
-410	       36 00 18 05 7E B7     C	
-411	       28 01 35 F1           C	
-412	 07CA  C3 0E EC C5 D5 CD     C	        DB      0C3H,00EH,0ECH,0C5H,0D5
-	 	 	 	H,0CDH,0A9H,0F7H,0D1H,0C1H,0EDH,053H,08CH,0FAH,
-	 	 	 	079H,032H
-413	       A9 F7 D1 C1 ED 53     C	
-414	       8C FA 79 32           C	
-415	 07DA  90 FA CD 4E F8 3A     C	        DB      090H,0FAH,0CDH,04EH,0F8
-	 	 	 	H,03AH,090H,0FAH,0FEH,00FH,028H,00DH,0FEH,013H,
-	 	 	 	028H,009H
-416	       90 FA FE 0F 28 0D     C	
-417	       FE 13 28 09           C	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-12
-
-
-
-418	 07EA  FE 16 28 05 FE 17     C	        DB      0FEH,016H,028H,005H,0FE
-	 	 	 	H,017H,0C4H,06CH,0F8H,03AH,090H,0FAH,0FEH,022H,
-	 	 	 	028H,004H
-419	       C4 6C F8 3A 90 FA     C	
-420	       FE 22 28 04           C	
-421	 07FA  FE 28 20 03 CD 79     C	        DB      0FEH,028H,020H,003H,0CD
-	 	 	 	H,079H,0F8H,03AH,090H,0FAH,0FEH,028H,020H,002H,
-	 	 	 	03EH,022H
-422	       F8 3A 90 FA FE 28     C	
-423	       20 02 3E 22           C	
-424	 080A  11 10 00 CD EE F2     C	        DB      011H,010H,000H,0CDH,0EE
-	 	 	 	H,0F2H,032H,091H,0FAH,0CDH,064H,0F8H,0CDH,0BBH,
-	 	 	 	0F8H,03AH
-425	       32 91 FA CD 64 F8     C	
-426	       CD BB F8 3A           C	
-427	 081A  90 FA FE 0F 20 15     C	        DB      090H,0FAH,0FEH,00FH,020
-	 	 	 	H,015H,03AH,091H,0FAH,0B7H,020H,00FH,02AH,08CH,
-	 	 	 	0FAH,011H
-428	       3A 91 FA B7 20 0F     C	
-429	       2A 8C FA 11           C	
-430	 082A  0F 00 19 7E 2A 8C     C	        DB      00FH,000H,019H,07EH,02A
-	 	 	 	H,08CH,0FAH,023H,0CDH,0BAH,0F9H,03AH,090H,0FAH,
-	 	 	 	0FEH,021H
-431	       FA 23 CD BA F9 3A     C	
-432	       90 FA FE 21           C	
-433	 083A  20 15 3A 91 FA FE     C	        DB      020H,015H,03AH,091H,0FA
-	 	 	 	H,0FEH,003H,020H,007H,0CDH,09BH,0F8H,0AFH,032H,
-	 	 	 	091H,0FAH
-434	       03 20 07 CD 9B F8     C	
-435	       AF 32 91 FA           C	
-436	 084A  3A 91 FA B7 CC 8A     C	        DB      03AH,091H,0FAH,0B7H,0CC
-	 	 	 	H,08AH,0F8H,03AH,090H,0FAH,0FEH,010H,020H,00FH,
-	 	 	 	03AH,0A6H
-437	       F8 3A 90 FA FE 10     C	
-438	       20 0F 3A A6           C	
-439	 085A  FA B7 28 09 AF 32     C	        DB      0FAH,0B7H,028H,009H,0AF
-	 	 	 	H,032H,0A6H,0FAH,03EH,0FFH,0C3H,078H,0F3H,03AH,
-	 	 	 	091H,0FAH
-440	       A6 FA 3E FF C3 78     C	
-441	       F3 3A 91 FA           C	
-442	 086A  B7 CA 78 F3 FE FF     C	        DB      0B7H,0CAH,078H,0F3H,0FE
-	 	 	 	H,0FFH,0CAH,078H,0F3H,047H,03AH,090H,0FAH,0FEH,
-	 	 	 	021H,028H
-443	       CA 78 F3 47 3A 90     C	
-444	       FA FE 21 28           C	
-445	 087A  0C FE 22 28 0D FE     C	        DB      00CH,0FEH,022H,028H,00D
-	 	 	 	H,0FEH,028H,028H,009H,078H,0C3H,078H,0F3H,03EH,
-	 	 	 	001H,0C3H
-446	       28 28 09 78 C3 78     C	
-447	       F3 3E 01 C3           C	
-448	 088A  78 F3 05 3E 02 CA     C	        DB      078H,0F3H,005H,03EH,002
-	 	 	 	H,0CAH,078H,0F3H,03DH,0C3H,078H,0F3H,0EDH,053H,
-	 	 	 	08CH,0FAH
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-13
-
-
-
-449	       78 F3 3D C3 78 F3     C	
-450	       ED 53 8C FA           C	
-451	 089A  CD 0A F9 AF 18 18     C	        DB      0CDH,00AH,0F9H,0AFH,018
-	 	 	 	H,018H,0EDH,053H,08CH,0FAH,021H,023H,000H,019H,
-	 	 	 	07EH,0B7H
-452	       ED 53 8C FA 21 23     C	
-453	       00 19 7E B7           C	
-454	 08AA  28 05 0E 21 C3 CF     C	        DB      028H,005H,00EH,021H,0C3
-	 	 	 	H,0CFH,0F4H,02BH,056H,02BH,05EH,0EBH,03EH,001H,
-	 	 	 	032H,09EH
-455	       F4 2B 56 2B 5E EB     C	
-456	       3E 01 32 9E           C	
-457	 08BA  FA 22 9C FA 3A 94     C	        DB      0FAH,022H,09CH,0FAH,03A
-	 	 	 	H,094H,0FAH,03DH,020H,041H,0EDH,05BH,095H,0FAH,
-	 	 	 	02AH,08CH
-458	       FA 3D 20 41 ED 5B     C	
-459	       95 FA 2A 8C           C	
-460	 08CA  FA B7 ED 52 20 35     C	        DB      0FAH,0B7H,0EDH,052H,020
-	 	 	 	H,035H,02AH,09CH,0FAH,0EDH,05BH,097H,0FAH,0EDH,
-	 	 	 	052H,038H
-461	       2A 9C FA ED 5B 97     C	
-462	       FA ED 52 38           C	
-463	 08DA  2A 7C B7 20 26 3A     C	        DB      02AH,07CH,0B7H,020H,026
-	 	 	 	H,03AH,099H,0FAH,0BDH,028H,015H,038H,01EH,07DH,
-	 	 	 	0CDH,040H
-464	       99 FA BD 28 15 38     C	
-465	       1E 7D CD 40           C	
-466	 08EA  F9 ED 5B 84 FA 01     C	        DB      0F9H,0EDH,05BH,084H,0FA
-	 	 	 	H,001H,080H,000H,0EDH,0B0H,0CDH,0C7H,0F6H,0C3H,
-	 	 	 	077H,0F3H
-467	       80 00 ED B0 CD C7     C	
-468	       F6 C3 77 F3           C	
-469	 08FA  3A 9A FA B7 28 05     C	        DB      03AH,09AH,0FAH,0B7H,028
-	 	 	 	H,005H,03EH,001H,0C3H,078H,0F3H,0CDH,0A9H,0F7H,
-	 	 	 	0CDH,04EH
-470	       3E 01 C3 78 F3 CD     C	
-471	       A9 F7 CD 4E           C	
-472	 090A  F8 CD 6C F8 3A 9E     C	        DB      0F8H,0CDH,06CH,0F8H,03A
-	 	 	 	H,09EH,0FAH,0B7H,028H,00AH,0CDH,064H,0F8H,0EBH,
-	 	 	 	02AH,09CH
-473	       FA B7 28 0A CD 64     C	
-474	       F8 EB 2A 9C           C	
-475	 091A  FA CD D5 F6 AF 32     C	        DB      0FAH,0CDH,0D5H,0F6H,0AF
-	 	 	 	H,032H,099H,0FAH,032H,09AH,0FAH,0CDH,059H,0F2H,
-	 	 	 	03EH,014H
-476	       99 FA 32 9A FA CD     C	
-477	       59 F2 3E 14           C	
-478	 092A  11 10 00 CD 98 F2     C	        DB      011H,010H,000H,0CDH,098
-	 	 	 	H,0F2H,03AH,000H,0D0H,0B7H,028H,00CH,0FEH,003H,
-	 	 	 	020H,03DH
-479	       3A 00 D0 B7 28 0C     C	
-480	       FE 03 20 3D           C	
-481	 093A  CD 9B F8 3E 01 32     C	        DB      0CDH,09BH,0F8H,03EH,001
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-14
-
-
-
-	 	 	 	H,032H,09AH,0FAH,03AH,099H,0FAH,0CDH,040H,0F9H,
-	 	 	 	0EBH,02AH
-482	       9A FA 3A 99 FA CD     C	
-483	       40 F9 EB 2A           C	
-484	 094A  78 FA 01 60 00 09     C	        DB      078H,0FAH,001H,060H,000
-	 	 	 	H,009H,001H,080H,000H,0EDH,0B0H,021H,099H,0FAH,
-	 	 	 	034H,07EH
-485	       01 80 00 ED B0 21     C	
-486	       99 FA 34 7E           C	
-487	 095A  3D 20 0B CD 64 F8     C	        DB      03DH,020H,00BH,0CDH,064
-	 	 	 	H,0F8H,011H,0D1H,0FAH,001H,025H,000H,0EDH,0B0H,
-	 	 	 	03AH,09AH
-488	       11 D1 FA 01 25 00     C	
-489	       ED B0 3A 9A           C	
-490	 096A  FA B7 20 0E 3A 99     C	        DB      0FAH,0B7H,020H,00EH,03A
-	 	 	 	H,099H,0FAH,0FEH,008H,038H,0B3H,018H,005H,03EH,
-	 	 	 	001H,032H
-491	       FA FE 08 38 B3 18     C	
-492	       05 3E 01 32           C	
-493	 097A  9A FA CD 59 F2 3A     C	        DB      09AH,0FAH,0CDH,059H,0F2
-	 	 	 	H,03AH,099H,0FAH,0B7H,020H,012H,0CDH,064H,0F8H,
-	 	 	 	0CDH,0BBH
-494	       99 FA B7 20 12 CD     C	
-495	       64 F8 CD BB           C	
-496	 098A  F8 3A 9E FA B7 C4     C	        DB      0F8H,03AH,09EH,0FAH,0B7
-	 	 	 	H,0C4H,0CEH,0F6H,03EH,001H,0C3H,078H,0F3H,03EH,
-	 	 	 	001H,032H
-497	       CE F6 3E 01 C3 78     C	
-498	       F3 3E 01 32           C	
-499	 099A  94 FA 2A 8C FA 22     C	        DB      094H,0FAH,02AH,08CH,0FA
-	 	 	 	H,022H,095H,0FAH,02AH,09CH,0FAH,022H,097H,0FAH,
-	 	 	 	021H,0D1H
-500	       95 FA 2A 9C FA 22     C	
-501	       97 FA 21 D1           C	
-502	 09AA  FA CD BB F8 3A 9E     C	        DB      0FAH,0CDH,0BBH,0F8H,03A
-	 	 	 	H,09EH,0FAH,0B7H,0C4H,0CEH,0F6H,0AFH,0CDH,040H,
-	 	 	 	0F9H,0EDH
-503	       FA B7 C4 CE F6 AF     C	
-504	       CD 40 F9 ED           C	
-505	 09BA  5B 84 FA 01 80 00     C	        DB      05BH,084H,0FAH,001H,080
-	 	 	 	H,000H,0EDH,0B0H,0C3H,077H,0F3H,03AH,09EH,0FAH,
-	 	 	 	0B7H,0CAH
-506	       ED B0 C3 77 F3 3A     C	
-507	       9E FA B7 CA           C	
-508	 09CA  26 F9 ED 5B 8C FA     C	        DB      026H,0F9H,0EDH,05BH,08C
-	 	 	 	H,0FAH,02AH,09CH,0FAH,07DH,0E6H,07FH,0E5H,021H,
-	 	 	 	020H,000H
-509	       2A 9C FA 7D E6 7F     C	
-510	       E5 21 20 00           C	
-511	 09DA  19 77 E1 EB 01 0C     C	        DB      019H,077H,0E1H,0EBH,001
-	 	 	 	H,00CH,000H,009H,07BH,017H,07AH,017H,077H,023H,
-	 	 	 	07AH,007H
-512	       00 09 7B 17 7A 17     C	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-15
-
-
-
-513	       77 23 7A 07           C	
-514	 09EA  E6 01 77 C9 ED 53     C	        DB      0E6H,001H,077H,0C9H,0ED
-	 	 	 	H,053H,08CH,0FAH,0CDH,00AH,0F9H,0AFH,018H,014H,
-	 	 	 	0EDH,053H
-515	       8C FA CD 0A F9 AF     C	
-516	       18 14 ED 53           C	
-517	 09FA  8C FA 21 23 00 19     C	        DB      08CH,0FAH,021H,023H,000
-	 	 	 	H,019H,07EH,0B7H,0C2H,0CFH,0F4H,02BH,056H,02BH,
-	 	 	 	05EH,0EBH
-518	       7E B7 C2 CF F4 2B     C	
-519	       56 2B 5E EB           C	
-520	 0A0A  3E 01 32 9E FA 22     C	        DB      03EH,001H,032H,09EH,0FA
-	 	 	 	H,022H,09CH,0FAH,03AH,094H,0FAH,0FEH,002H,020H,
-	 	 	 	02CH,0EDH
-521	       9C FA 3A 94 FA FE     C	
-522	       02 20 2C ED           C	
-523	 0A1A  5B 95 FA 2A 8C FA     C	        DB      05BH,095H,0FAH,02AH,08C
-	 	 	 	H,0FAH,0B7H,0EDH,052H,020H,020H,03AH,09FH,0FAH,
-	 	 	 	021H,09EH
-524	       B7 ED 52 20 20 3A     C	
-525	       9F FA 21 9E           C	
-526	 0A2A  FA BE 20 17 3A 99     C	        DB      0FAH,0BEH,020H,017H,03A
-	 	 	 	H,099H,0FAH,0FEH,008H,030H,010H,05FH,016H,000H,
-	 	 	 	02AH,097H
-527	       FA FE 08 30 10 5F     C	
-528	       16 00 2A 97           C	
-529	 0A3A  FA 19 ED 5B 9C FA     C	        DB      0FAH,019H,0EDH,05BH,09C
-	 	 	 	H,0FAH,0B7H,0EDH,052H,028H,049H,0CDH,0A9H,0F7H,
-	 	 	 	03AH,0A6H
-530	       B7 ED 52 28 49 CD     C	
-531	       A9 F7 3A A6           C	
-532	 0A4A  FA B7 28 09 AF 32     C	        DB      0FAH,0B7H,028H,009H,0AF
-	 	 	 	H,032H,0A6H,0FAH,03EH,002H,0C3H,078H,0F3H,03EH,
-	 	 	 	002H,032H
-533	       A6 FA 3E 02 C3 78     C	
-534	       F3 3E 02 32           C	
-535	 0A5A  94 FA AF 32 99 FA     C	        DB      094H,0FAH,0AFH,032H,099
-	 	 	 	H,0FAH,02AH,08CH,0FAH,022H,095H,0FAH,02AH,09CH,
-	 	 	 	0FAH,022H
-536	       2A 8C FA 22 95 FA     C	
-537	       2A 9C FA 22           C	
-538	 0A6A  97 FA 2A 8C FA 11     C	        DB      097H,0FAH,02AH,08CH,0FA
-	 	 	 	H,011H,0D1H,0FAH,001H,024H,000H,0EDH,0B0H,0AFH,
-	 	 	 	012H,032H
-539	       D1 FA 01 24 00 ED     C	
-540	       B0 AF 12 32           C	
-541	 0A7A  DE FA 3A 9E FA 32     C	        DB      0DEH,0FAH,03AH,09EH,0FA
-	 	 	 	H,032H,09FH,0FAH,0B7H,028H,009H,011H,0D1H,0FAH,
-	 	 	 	02AH,09CH
-542	       9F FA B7 28 09 11     C	
-543	       D1 FA 2A 9C           C	
-544	 0A8A  FA CD D5 F6 3A 99     C	        DB      0FAH,0CDH,0D5H,0F6H,03A
-	 	 	 	H,099H,0FAH,0CDH,040H,0F9H,0EBH,02AH,084H,0FAH,
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-16
-
-
-
+449	       53 2D FB CD 03 F9     C	
+450	       AF 18 18 ED           C	
+451	 089A  53 2D FB 21 23 00     C	        DB      053H,02DH,0FBH,021H,023
+	 	 	 	H,000H,019H,07EH,0B7H,028H,005H,00EH,021H,0C3H,
+	 	 	 	0E4H,0F4H
+452	       19 7E B7 28 05 0E     C	
+453	       21 C3 E4 F4           C	
+454	 08AA  2B 56 2B 5E EB 3E     C	        DB      02BH,056H,02BH,05EH,0EB
+	 	 	 	H,03EH,001H,032H,03FH,0FBH,022H,03DH,0FBH,03AH,
+	 	 	 	035H,0FBH
+455	       01 32 3F FB 22 3D     C	
+456	       FB 3A 35 FB           C	
+457	 08BA  3D 20 41 ED 5B 36     C	        DB      03DH,020H,041H,0EDH,05B
+	 	 	 	H,036H,0FBH,02AH,02DH,0FBH,0B7H,0EDH,052H,020H,
+	 	 	 	035H,02AH
+458	       FB 2A 2D FB B7 ED     C	
+459	       52 20 35 2A           C	
+460	 08CA  3D FB ED 5B 38 FB     C	        DB      03DH,0FBH,0EDH,05BH,038
+	 	 	 	H,0FBH,0EDH,052H,038H,02AH,07CH,0B7H,020H,026H,
+	 	 	 	03AH,03AH
+461	       ED 52 38 2A 7C B7     C	
+462	       20 26 3A 3A           C	
+463	 08DA  FB BD 28 15 38 1E     C	        DB      0FBH,0BDH,028H,015H,038
+	 	 	 	H,01EH,07DH,0CDH,039H,0F9H,0EDH,05BH,025H,0FBH,
 	 	 	 	001H,080H
-545	       FA CD 40 F9 EB 2A     C	
-546	       84 FA 01 80           C	
-547	 0A9A  00 ED B0 21 99 FA     C	        DB      000H,0EDH,0B0H,021H,099
-	 	 	 	H,0FAH,034H,0CDH,0C7H,0F6H,0C3H,077H,0F3H,03AH,
-	 	 	 	094H,0FAH
-548	       34 CD C7 F6 C3 77     C	
-549	       F3 3A 94 FA           C	
-550	 0AAA  FE 02 3E 00 32 94     C	        DB      0FEH,002H,03EH,000H,032
-	 	 	 	H,094H,0FAH,0C0H,02AH,08CH,0FAH,0E5H,02AH,078H,
-	 	 	 	0FAH,011H
-551	       FA C0 2A 8C FA E5     C	
-552	       2A 78 FA 11           C	
-553	 0ABA  10 00 19 EB 21 D1     C	        DB      010H,000H,019H,0EBH,021
-	 	 	 	H,0D1H,0FAH,001H,025H,000H,0EDH,0B0H,0CDH,06CH,
-	 	 	 	0F8H,0CDH
-554	       FA 01 25 00 ED B0     C	
-555	       CD 6C F8 CD           C	
-556	 0ACA  59 F2 AF 32 9B FA     C	        DB      059H,0F2H,0AFH,032H,09B
-	 	 	 	H,0FAH,03AH,09BH,0FAH,0CDH,040H,0F9H,0E5H,02AH,
-	 	 	 	078H,0FAH
-557	       3A 9B FA CD 40 F9     C	
-558	       E5 2A 78 FA           C	
-559	 0ADA  11 60 00 19 EB E1     C	        DB      011H,060H,000H,019H,0EB
-	 	 	 	H,0E1H,001H,080H,000H,0EDH,0B0H,03EH,015H,011H,
-	 	 	 	010H,000H
-560	       01 80 00 ED B0 3E     C	
-561	       15 11 10 00           C	
-562	 0AEA  CD 98 F2 3A 00 D0     C	        DB      0CDH,098H,0F2H,03AH,000
-	 	 	 	H,0D0H,0B7H,020H,00BH,021H,09BH,0FAH,034H,03AH,
-	 	 	 	099H,0FAH
-563	       B7 20 0B 21 9B FA     C	
-564	       34 3A 99 FA           C	
-565	 0AFA  BE 20 D3 AF 32 A6     C	        DB      0BEH,020H,0D3H,0AFH,032
-	 	 	 	H,0A6H,0FAH,0CDH,059H,0F2H,02AH,095H,0FAH,022H,
-	 	 	 	08CH,0FAH
-566	       FA CD 59 F2 2A 95     C	
-567	       FA 22 8C FA           C	
-568	 0B0A  11 0C 00 19 11 A0     C	        DB      011H,00CH,000H,019H,011
-	 	 	 	H,0A0H,0FAH,001H,002H,000H,0EDH,0B0H,001H,012H,
-	 	 	 	000H,009H
-569	       FA 01 02 00 ED B0     C	
-570	       01 12 00 09           C	
-571	 0B1A  0E 04 ED B0 CD 64     C	        DB      00EH,004H,0EDH,0B0H,0CD
-	 	 	 	H,064H,0F8H,0CDH,0BBH,0F8H,03AH,09FH,0FAH,0B7H,
-	 	 	 	028H,01DH
-572	       F8 CD BB F8 3A 9F     C	
-573	       FA B7 28 1D           C	
-574	 0B2A  2A 8C FA 11 0C 00     C	        DB      02AH,08CH,0FAH,011H,00C
-	 	 	 	H,000H,019H,0EBH,021H,0A0H,0FAH,001H,002H,000H,
+464	       7D CD 39 F9 ED 5B     C	
+465	       25 FB 01 80           C	
+466	 08EA  00 ED B0 CD C0 F6     C	        DB      000H,0EDH,0B0H,0CDH,0C0
+	 	 	 	H,0F6H,0C3H,086H,0F3H,03AH,03BH,0FBH,0B7H,028H,
+	 	 	 	005H,03EH
+467	       C3 86 F3 3A 3B FB     C	
+468	       B7 28 05 3E           C	
+469	 08FA  01 C3 87 F3 CD A2     C	        DB      001H,0C3H,087H,0F3H,0CD
+	 	 	 	H,0A2H,0F7H,0CDH,047H,0F8H,0CDH,065H,0F8H,03AH,
+	 	 	 	03FH,0FBH
+470	       F7 CD 47 F8 CD 65     C	
+471	       F8 3A 3F FB           C	
+472	 090A  B7 28 0A CD 5D F8     C	        DB      0B7H,028H,00AH,0CDH,05D
+	 	 	 	H,0F8H,0EBH,02AH,03DH,0FBH,0CDH,0CEH,0F6H,0AFH,
+	 	 	 	032H,03AH
+473	       EB 2A 3D FB CD CE     C	
+474	       F6 AF 32 3A           C	
+475	 091A  FB 32 3B FB CD 68     C	        DB      0FBH,032H,03BH,0FBH,0CD
+	 	 	 	H,068H,0F2H,03EH,014H,011H,010H,000H,0CDH,0A7H,
+	 	 	 	0F2H,03AH
+476	       F2 3E 14 11 10 00     C	
+477	       CD A7 F2 3A           C	
+478	 092A  00 D0 B7 28 0C FE     C	        DB      000H,0D0H,0B7H,028H,00C
+	 	 	 	H,0FEH,003H,020H,03DH,0CDH,094H,0F8H,03EH,001H,
+	 	 	 	032H,03BH
+479	       03 20 3D CD 94 F8     C	
+480	       3E 01 32 3B           C	
+481	 093A  FB 3A 3A FB CD 39     C	        DB      0FBH,03AH,03AH,0FBH,0CD
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-14
+
+
+
+	 	 	 	H,039H,0F9H,0EBH,02AH,019H,0FBH,001H,060H,000H,
+	 	 	 	009H,001H
+482	       F9 EB 2A 19 FB 01     C	
+483	       60 00 09 01           C	
+484	 094A  80 00 ED B0 21 3A     C	        DB      080H,000H,0EDH,0B0H,021
+	 	 	 	H,03AH,0FBH,034H,07EH,03DH,020H,00BH,0CDH,05DH,
+	 	 	 	0F8H,011H
+485	       FB 34 7E 3D 20 0B     C	
+486	       CD 5D F8 11           C	
+487	 095A  72 FB 01 25 00 ED     C	        DB      072H,0FBH,001H,025H,000
+	 	 	 	H,0EDH,0B0H,03AH,03BH,0FBH,0B7H,020H,00EH,03AH,
+	 	 	 	03AH,0FBH
+488	       B0 3A 3B FB B7 20     C	
+489	       0E 3A 3A FB           C	
+490	 096A  FE 06 38 B3 18 05     C	        DB      0FEH,006H,038H,0B3H,018
+	 	 	 	H,005H,03EH,001H,032H,03BH,0FBH,0CDH,068H,0F2H,
+	 	 	 	03AH,03AH
+491	       3E 01 32 3B FB CD     C	
+492	       68 F2 3A 3A           C	
+493	 097A  FB B7 20 12 CD 5D     C	        DB      0FBH,0B7H,020H,012H,0CD
+	 	 	 	H,05DH,0F8H,0CDH,0B4H,0F8H,03AH,03FH,0FBH,0B7H,
+	 	 	 	0C4H,0C7H
+494	       F8 CD B4 F8 3A 3F     C	
+495	       FB B7 C4 C7           C	
+496	 098A  F6 3E 01 C3 87 F3     C	        DB      0F6H,03EH,001H,0C3H,087
+	 	 	 	H,0F3H,03EH,001H,032H,035H,0FBH,02AH,02DH,0FBH,
+	 	 	 	022H,036H
+497	       3E 01 32 35 FB 2A     C	
+498	       2D FB 22 36           C	
+499	 099A  FB 2A 3D FB 22 38     C	        DB      0FBH,02AH,03DH,0FBH,022
+	 	 	 	H,038H,0FBH,021H,072H,0FBH,0CDH,0B4H,0F8H,03AH,
+	 	 	 	03FH,0FBH
+500	       FB 21 72 FB CD B4     C	
+501	       F8 3A 3F FB           C	
+502	 09AA  B7 C4 C7 F6 AF CD     C	        DB      0B7H,0C4H,0C7H,0F6H,0AF
+	 	 	 	H,0CDH,039H,0F9H,0EDH,05BH,025H,0FBH,001H,080H,
+	 	 	 	000H,0EDH
+503	       39 F9 ED 5B 25 FB     C	
+504	       01 80 00 ED           C	
+505	 09BA  B0 C3 86 F3 3A 3F     C	        DB      0B0H,0C3H,086H,0F3H,03A
+	 	 	 	H,03FH,0FBH,0B7H,0CAH,01FH,0F9H,0EDH,05BH,02DH,
+	 	 	 	0FBH,02AH
+506	       FB B7 CA 1F F9 ED     C	
+507	       5B 2D FB 2A           C	
+508	 09CA  3D FB 7D E6 7F E5     C	        DB      03DH,0FBH,07DH,0E6H,07F
+	 	 	 	H,0E5H,021H,020H,000H,019H,077H,0E1H,0EBH,001H,
+	 	 	 	00CH,000H
+509	       21 20 00 19 77 E1     C	
+510	       EB 01 0C 00           C	
+511	 09DA  09 7B 17 7A 17 77     C	        DB      009H,07BH,017H,07AH,017
+	 	 	 	H,077H,023H,07AH,007H,0E6H,001H,077H,0C9H,0EDH,
+	 	 	 	053H,02DH
+512	       23 7A 07 E6 01 77     C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-15
+
+
+
+513	       C9 ED 53 2D           C	
+514	 09EA  FB CD 03 F9 AF 18     C	        DB      0FBH,0CDH,003H,0F9H,0AF
+	 	 	 	H,018H,014H,0EDH,053H,02DH,0FBH,021H,023H,000H,
+	 	 	 	019H,07EH
+515	       14 ED 53 2D FB 21     C	
+516	       23 00 19 7E           C	
+517	 09FA  B7 C2 E4 F4 2B 56     C	        DB      0B7H,0C2H,0E4H,0F4H,02B
+	 	 	 	H,056H,02BH,05EH,0EBH,03EH,001H,032H,03FH,0FBH,
+	 	 	 	022H,03DH
+518	       2B 5E EB 3E 01 32     C	
+519	       3F FB 22 3D           C	
+520	 0A0A  FB 3A 35 FB FE 02     C	        DB      0FBH,03AH,035H,0FBH,0FE
+	 	 	 	H,002H,020H,02CH,0EDH,05BH,036H,0FBH,02AH,02DH,
+	 	 	 	0FBH,0B7H
+521	       20 2C ED 5B 36 FB     C	
+522	       2A 2D FB B7           C	
+523	 0A1A  ED 52 20 20 3A 40     C	        DB      0EDH,052H,020H,020H,03A
+	 	 	 	H,040H,0FBH,021H,03FH,0FBH,0BEH,020H,017H,03AH,
+	 	 	 	03AH,0FBH
+524	       FB 21 3F FB BE 20     C	
+525	       17 3A 3A FB           C	
+526	 0A2A  FE 06 30 10 5F 16     C	        DB      0FEH,006H,030H,010H,05F
+	 	 	 	H,016H,000H,02AH,038H,0FBH,019H,0EDH,05BH,03DH,
+	 	 	 	0FBH,0B7H
+527	       00 2A 38 FB 19 ED     C	
+528	       5B 3D FB B7           C	
+529	 0A3A  ED 52 28 49 CD A2     C	        DB      0EDH,052H,028H,049H,0CD
+	 	 	 	H,0A2H,0F7H,03AH,047H,0FBH,0B7H,028H,009H,0AFH,
+	 	 	 	032H,047H
+530	       F7 3A 47 FB B7 28     C	
+531	       09 AF 32 47           C	
+532	 0A4A  FB 3E 02 C3 87 F3     C	        DB      0FBH,03EH,002H,0C3H,087
+	 	 	 	H,0F3H,03EH,002H,032H,035H,0FBH,0AFH,032H,03AH,
+	 	 	 	0FBH,02AH
+533	       3E 02 32 35 FB AF     C	
+534	       32 3A FB 2A           C	
+535	 0A5A  2D FB 22 36 FB 2A     C	        DB      02DH,0FBH,022H,036H,0FB
+	 	 	 	H,02AH,03DH,0FBH,022H,038H,0FBH,02AH,02DH,0FBH,
+	 	 	 	011H,072H
+536	       3D FB 22 38 FB 2A     C	
+537	       2D FB 11 72           C	
+538	 0A6A  FB 01 24 00 ED B0     C	        DB      0FBH,001H,024H,000H,0ED
+	 	 	 	H,0B0H,0AFH,012H,032H,07FH,0FBH,03AH,03FH,0FBH,
+	 	 	 	032H,040H
+539	       AF 12 32 7F FB 3A     C	
+540	       3F FB 32 40           C	
+541	 0A7A  FB B7 28 09 11 72     C	        DB      0FBH,0B7H,028H,009H,011
+	 	 	 	H,072H,0FBH,02AH,03DH,0FBH,0CDH,0CEH,0F6H,03AH,
+	 	 	 	03AH,0FBH
+542	       FB 2A 3D FB CD CE     C	
+543	       F6 3A 3A FB           C	
+544	 0A8A  CD 39 F9 EB 2A 25     C	        DB      0CDH,039H,0F9H,0EBH,02A
+	 	 	 	H,025H,0FBH,001H,080H,000H,0EDH,0B0H,021H,03AH,
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-16
+
+
+
+	 	 	 	0FBH,034H
+545	       FB 01 80 00 ED B0     C	
+546	       21 3A FB 34           C	
+547	 0A9A  CD C0 F6 C3 86 F3     C	        DB      0CDH,0C0H,0F6H,0C3H,086
+	 	 	 	H,0F3H,03AH,035H,0FBH,0FEH,002H,03EH,000H,032H,
+	 	 	 	035H,0FBH
+548	       3A 35 FB FE 02 3E     C	
+549	       00 32 35 FB           C	
+550	 0AAA  C0 2A 2D FB E5 2A     C	        DB      0C0H,02AH,02DH,0FBH,0E5
+	 	 	 	H,02AH,019H,0FBH,011H,010H,000H,019H,0EBH,021H,
+	 	 	 	072H,0FBH
+551	       19 FB 11 10 00 19     C	
+552	       EB 21 72 FB           C	
+553	 0ABA  01 25 00 ED B0 CD     C	        DB      001H,025H,000H,0EDH,0B0
+	 	 	 	H,0CDH,065H,0F8H,0CDH,068H,0F2H,0AFH,032H,03CH,
+	 	 	 	0FBH,03AH
+554	       65 F8 CD 68 F2 AF     C	
+555	       32 3C FB 3A           C	
+556	 0ACA  3C FB CD 39 F9 E5     C	        DB      03CH,0FBH,0CDH,039H,0F9
+	 	 	 	H,0E5H,02AH,019H,0FBH,011H,060H,000H,019H,0EBH,
+	 	 	 	0E1H,001H
+557	       2A 19 FB 11 60 00     C	
+558	       19 EB E1 01           C	
+559	 0ADA  80 00 ED B0 3E 15     C	        DB      080H,000H,0EDH,0B0H,03E
+	 	 	 	H,015H,011H,010H,000H,0CDH,0A7H,0F2H,03AH,000H,
+	 	 	 	0D0H,0B7H
+560	       11 10 00 CD A7 F2     C	
+561	       3A 00 D0 B7           C	
+562	 0AEA  20 0B 21 3C FB 34     C	        DB      020H,00BH,021H,03CH,0FB
+	 	 	 	H,034H,03AH,03AH,0FBH,0BEH,020H,0D3H,0AFH,032H,
+	 	 	 	047H,0FBH
+563	       3A 3A FB BE 20 D3     C	
+564	       AF 32 47 FB           C	
+565	 0AFA  CD 68 F2 2A 36 FB     C	        DB      0CDH,068H,0F2H,02AH,036
+	 	 	 	H,0FBH,022H,02DH,0FBH,011H,00CH,000H,019H,011H,
+	 	 	 	041H,0FBH
+566	       22 2D FB 11 0C 00     C	
+567	       19 11 41 FB           C	
+568	 0B0A  01 02 00 ED B0 01     C	        DB      001H,002H,000H,0EDH,0B0
+	 	 	 	H,001H,012H,000H,009H,00EH,004H,0EDH,0B0H,0CDH,
+	 	 	 	05DH,0F8H
+569	       12 00 09 0E 04 ED     C	
+570	       B0 CD 5D F8           C	
+571	 0B1A  CD B4 F8 3A 40 FB     C	        DB      0CDH,0B4H,0F8H,03AH,040
+	 	 	 	H,0FBH,0B7H,028H,01DH,02AH,02DH,0FBH,011H,00CH,
+	 	 	 	000H,019H
+572	       B7 28 1D 2A 2D FB     C	
+573	       11 0C 00 19           C	
+574	 0B2A  EB 21 41 FB 01 02     C	        DB      0EBH,021H,041H,0FBH,001
+	 	 	 	H,002H,000H,0EDH,0B0H,021H,012H,000H,019H,0EBH,
+	 	 	 	021H,043H
+575	       00 ED B0 21 12 00     C	
+576	       19 EB 21 43           C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-17
+
+
+
+577	 0B3A  FB 01 04 00 ED B0     C	        DB      0FBH,001H,004H,000H,0ED
+	 	 	 	H,0B0H,0E1H,022H,02DH,0FBH,0C9H,0CDH,05DH,0F8H,
+	 	 	 	0EBH,02AH
+578	       E1 22 2D FB C9 CD     C	
+579	       5D F8 EB 2A           C	
+580	 0B4A  2D FB 01 24 00 ED     C	        DB      02DH,0FBH,001H,024H,000
+	 	 	 	H,0EDH,0B0H,0AFH,012H,0FDH,02AH,019H,0FBH,0FDH,
+	 	 	 	077H,01DH
+581	       B0 AF 12 FD 2A 19     C	
+582	       FB FD 77 1D           C	
+583	 0B5A  C9 2A 19 FB 11 10     C	        DB      0C9H,02AH,019H,0FBH,011
+	 	 	 	H,010H,000H,019H,0C9H,0FDH,02AH,019H,0FBH,0FDH,
+	 	 	 	036H,01EH
+584	       00 19 C9 FD 2A 19     C	
+585	       FB FD 36 1E           C	
+586	 0B6A  80 FD 36 1F 00 C9     C	        DB      080H,0FDH,036H,01FH,000
+	 	 	 	H,0C9H,02AH,019H,0FBH,011H,060H,000H,019H,0EBH,
+	 	 	 	02AH,025H
+587	       2A 19 FB 11 60 00     C	
+588	       19 EB 2A 25           C	
+589	 0B7A  FB 01 80 00 ED B0     C	        DB      0FBH,001H,080H,000H,0ED
+	 	 	 	H,0B0H,0C9H,02AH,019H,0FBH,011H,060H,000H,019H,
+	 	 	 	0EDH,05BH
+590	       C9 2A 19 FB 11 60     C	
+591	       00 19 ED 5B           C	
+592	 0B8A  25 FB 01 80 00 ED     C	        DB      025H,0FBH,001H,080H,000
+	 	 	 	H,0EDH,0B0H,0C9H,0FDH,02AH,019H,0FBH,0FDH,07EH,
+	 	 	 	020H,0E6H
+593	       B0 C9 FD 2A 19 FB     C	
+594	       FD 7E 20 E6           C	
+595	 0B9A  7F C8 5F 16 00 2A     C	        DB      07FH,0C8H,05FH,016H,000
+	 	 	 	H,02AH,019H,0FBH,019H,011H,060H,000H,019H,0EDH,
+	 	 	 	044H,0C6H
+596	       19 FB 19 11 60 00     C	
+597	       19 ED 44 C6           C	
+598	 0BAA  80 47 36 1A 23 10     C	        DB      080H,047H,036H,01AH,023
+	 	 	 	H,010H,0FBH,0C9H,0E5H,0EDH,05BH,02DH,0FBH,001H,
+	 	 	 	00CH,000H
+599	       FB C9 E5 ED 5B 2D     C	
+600	       FB 01 0C 00           C	
+601	 0BBA  09 EB 09 EB ED A0     C	        DB      009H,0EBH,009H,0EBH,0ED
+	 	 	 	H,0A0H,023H,013H,001H,016H,000H,0EDH,0B0H,0FDH,
+	 	 	 	0E1H,0FDH
+602	       23 13 01 16 00 ED     C	
+603	       B0 FD E1 FD           C	
+604	 0BCA  6E 10 FD 66 11 FD     C	        DB      06EH,010H,0FDH,066H,011
+	 	 	 	H,0FDH,07EH,012H,0CDH,045H,0F9H,0E5H,02AH,02DH,
+	 	 	 	0FBH,011H
+605	       7E 12 CD 45 F9 E5     C	
+606	       2A 2D FB 11           C	
+607	 0BDA  0C 00 19 5E 23 56     C	        DB      00CH,000H,019H,05EH,023
+	 	 	 	H,056H,0EBH,029H,029H,029H,029H,029H,029H,029H,
+	 	 	 	0EBH,0E1H
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-18
+
+
+
+608	       EB 29 29 29 29 29     C	
+609	       29 29 EB E1           C	
+610	 0BEA  B7 ED 52 30 03 21     C	        DB      0B7H,0EDH,052H,030H,003
+	 	 	 	H,021H,000H,000H,0CDH,054H,0F9H,02AH,02DH,0FBH,
+	 	 	 	011H,00EH
+611	       00 00 CD 54 F9 2A     C	
+612	       2D FB 11 0E           C	
+613	 0BFA  00 19 36 00 23 77     C	        DB      000H,019H,036H,000H,023
+	 	 	 	H,077H,0C9H,02AH,02DH,0FBH,011H,00CH,000H,019H,
+	 	 	 	05EH,023H
+614	       C9 2A 2D FB 11 0C     C	
+615	       00 19 5E 23           C	
+616	 0C0A  56 01 13 00 09 7E     C	        DB      056H,001H,013H,000H,009
+	 	 	 	H,07EH,0EBH,029H,029H,029H,029H,029H,029H,029H,
+	 	 	 	05FH,016H
+617	       EB 29 29 29 29 29     C	
+618	       29 29 5F 16           C	
+619	 0C1A  00 19 C9 2A 2D FB     C	        DB      000H,019H,0C9H,02AH,02D
+	 	 	 	H,0FBH,011H,020H,000H,019H,034H,07EH,0FEH,080H,
+	 	 	 	0C0H,036H
+620	       11 20 00 19 34 7E     C	
+621	       FE 80 C0 36           C	
+622	 0C2A  00 2A 2D FB 11 0C     C	        DB      000H,02AH,02DH,0FBH,011
+	 	 	 	H,00CH,000H,019H,034H,0C0H,023H,034H,0C9H,067H,
+	 	 	 	02EH,000H
+623	       00 19 34 C0 23 34     C	
+624	       C9 67 2E 00           C	
+625	 0C3A  CB 3C CB 1D 11 97     C	        DB      0CBH,03CH,0CBH,01DH,011
+	 	 	 	H,097H,0FBH,019H,0C9H,011H,07FH,000H,019H,0CEH,
+	 	 	 	000H,0CBH
+626	       FB 19 C9 11 7F 00     C	
+627	       19 CE 00 CB           C	
+628	 0C4A  25 CB 14 CB 17 6C     C	        DB      025H,0CBH,014H,0CBH,017
+	 	 	 	H,06CH,067H,0C9H,07CH,0B7H,03EH,080H,0C0H,07DH,
+	 	 	 	0FEH,081H
+629	       67 C9 7C B7 3E 80     C	
+630	       C0 7D FE 81           C	
+631	 0C5A  D8 3E 80 C9 C5 D5     C	        DB      0D8H,03EH,080H,0C9H,0C5
+	 	 	 	H,0D5H,0CDH,0A2H,0F7H,0D1H,0C1H,079H,0FEH,012H,
+	 	 	 	03EH,012H
+632	       CD A2 F7 D1 C1 79     C	
+633	       FE 12 3E 12           C	
+634	 0C6A  28 1A 2A 19 FB 01     C	        DB      028H,01AH,02AH,019H,0FB
+	 	 	 	H,001H,038H,000H,009H,0EBH,0D5H,001H,024H,000H,
 	 	 	 	0EDH,0B0H
-575	       19 EB 21 A0 FA 01     C	
-576	       02 00 ED B0           C	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-17
-
-
-
-577	 0B3A  21 12 00 19 EB 21     C	        DB      021H,012H,000H,019H,0EB
-	 	 	 	H,021H,0A2H,0FAH,001H,004H,000H,0EDH,0B0H,0E1H,
-	 	 	 	022H,08CH
-578	       A2 FA 01 04 00 ED     C	
-579	       B0 E1 22 8C           C	
-580	 0B4A  FA C9 CD 64 F8 EB     C	        DB      0FAH,0C9H,0CDH,064H,0F8
-	 	 	 	H,0EBH,02AH,08CH,0FAH,001H,024H,000H,0EDH,0B0H,
-	 	 	 	0AFH,012H
-581	       2A 8C FA 01 24 00     C	
-582	       ED B0 AF 12           C	
-583	 0B5A  FD 2A 78 FA FD 77     C	        DB      0FDH,02AH,078H,0FAH,0FD
-	 	 	 	H,077H,01DH,0C9H,02AH,078H,0FAH,011H,010H,000H,
-	 	 	 	019H,0C9H
-584	       1D C9 2A 78 FA 11     C	
-585	       10 00 19 C9           C	
-586	 0B6A  FD 2A 78 FA FD 36     C	        DB      0FDH,02AH,078H,0FAH,0FD
-	 	 	 	H,036H,01EH,080H,0FDH,036H,01FH,000H,0C9H,02AH,
-	 	 	 	078H,0FAH
-587	       1E 80 FD 36 1F 00     C	
-588	       C9 2A 78 FA           C	
-589	 0B7A  11 60 00 19 EB 2A     C	        DB      011H,060H,000H,019H,0EB
-	 	 	 	H,02AH,084H,0FAH,001H,080H,000H,0EDH,0B0H,0C9H,
-	 	 	 	02AH,078H
-590	       84 FA 01 80 00 ED     C	
-591	       B0 C9 2A 78           C	
-592	 0B8A  FA 11 60 00 19 ED     C	        DB      0FAH,011H,060H,000H,019
-	 	 	 	H,0EDH,05BH,084H,0FAH,001H,080H,000H,0EDH,0B0H,
-	 	 	 	0C9H,0FDH
-593	       5B 84 FA 01 80 00     C	
-594	       ED B0 C9 FD           C	
-595	 0B9A  2A 78 FA FD 7E 20     C	        DB      02AH,078H,0FAH,0FDH,07E
-	 	 	 	H,020H,0E6H,07FH,0C8H,05FH,016H,000H,02AH,078H,
-	 	 	 	0FAH,019H
-596	       E6 7F C8 5F 16 00     C	
-597	       2A 78 FA 19           C	
-598	 0BAA  11 60 00 19 ED 44     C	        DB      011H,060H,000H,019H,0ED
-	 	 	 	H,044H,0C6H,080H,047H,036H,01AH,023H,010H,0FBH,
-	 	 	 	0C9H,0E5H
-599	       C6 80 47 36 1A 23     C	
-600	       10 FB C9 E5           C	
-601	 0BBA  ED 5B 8C FA 01 0C     C	        DB      0EDH,05BH,08CH,0FAH,001
-	 	 	 	H,00CH,000H,009H,0EBH,009H,0EBH,0EDH,0A0H,023H,
-	 	 	 	013H,001H
-602	       00 09 EB 09 EB ED     C	
-603	       A0 23 13 01           C	
-604	 0BCA  16 00 ED B0 FD E1     C	        DB      016H,000H,0EDH,0B0H,0FD
-	 	 	 	H,0E1H,0FDH,06EH,010H,0FDH,066H,011H,0FDH,07EH,
-	 	 	 	012H,0CDH
-605	       FD 6E 10 FD 66 11     C	
-606	       FD 7E 12 CD           C	
-607	 0BDA  4C F9 E5 2A 8C FA     C	        DB      04CH,0F9H,0E5H,02AH,08C
-	 	 	 	H,0FAH,011H,00CH,000H,019H,05EH,023H,056H,0EBH,
-	 	 	 	029H,029H
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-18
-
-
-
-608	       11 0C 00 19 5E 23     C	
-609	       56 EB 29 29           C	
-610	 0BEA  29 29 29 29 29 EB     C	        DB      029H,029H,029H,029H,029
-	 	 	 	H,0EBH,0E1H,0B7H,0EDH,052H,030H,003H,021H,000H,
+635	       38 00 09 EB D5 01     C	
+636	       24 00 ED B0           C	
+637	 0C7A  AF 12 E1 7E FE 3F     C	        DB      0AFH,012H,0E1H,07EH,0FE
+	 	 	 	H,03FH,020H,002H,036H,000H,03EH,011H,011H,038H,
 	 	 	 	000H,0CDH
-611	       E1 B7 ED 52 30 03     C	
-612	       21 00 00 CD           C	
-613	 0BFA  5B F9 2A 8C FA 11     C	        DB      05BH,0F9H,02AH,08CH,0FA
-	 	 	 	H,011H,00EH,000H,019H,036H,000H,023H,077H,0C9H,
-	 	 	 	02AH,08CH
-614	       0E 00 19 36 00 23     C	
-615	       77 C9 2A 8C           C	
-616	 0C0A  FA 11 0C 00 19 5E     C	        DB      0FAH,011H,00CH,000H,019
-	 	 	 	H,05EH,023H,056H,001H,013H,000H,009H,07EH,0EBH,
-	 	 	 	029H,029H
-617	       23 56 01 13 00 09     C	
-618	       7E EB 29 29           C	
-619	 0C1A  29 29 29 29 29 5F     C	        DB      029H,029H,029H,029H,029
-	 	 	 	H,05FH,016H,000H,019H,0C9H,02AH,08CH,0FAH,011H,
-	 	 	 	020H,000H
-620	       16 00 19 C9 2A 8C     C	
-621	       FA 11 20 00           C	
-622	 0C2A  19 34 7E FE 80 C0     C	        DB      019H,034H,07EH,0FEH,080
-	 	 	 	H,0C0H,036H,000H,02AH,08CH,0FAH,011H,00CH,000H,
-	 	 	 	019H,034H
-623	       36 00 2A 8C FA 11     C	
-624	       0C 00 19 34           C	
-625	 0C3A  C0 23 34 C9 67 2E     C	        DB      0C0H,023H,034H,0C9H,067
-	 	 	 	H,02EH,000H,0CBH,03CH,0CBH,01DH,011H,0F6H,0FAH,
-	 	 	 	019H,0C9H
-626	       00 CB 3C CB 1D 11     C	
-627	       F6 FA 19 C9           C	
-628	 0C4A  11 7F 00 19 CE 00     C	        DB      011H,07FH,000H,019H,0CE
-	 	 	 	H,000H,0CBH,025H,0CBH,014H,0CBH,017H,06CH,067H,
-	 	 	 	0C9H,07CH
-629	       CB 25 CB 14 CB 17     C	
-630	       6C 67 C9 7C           C	
-631	 0C5A  B7 3E 80 C0 7D FE     C	        DB      0B7H,03EH,080H,0C0H,07D
-	 	 	 	H,0FEH,081H,0D8H,03EH,080H,0C9H,0C5H,0D5H,0CDH,
-	 	 	 	0A9H,0F7H
-632	       81 D8 3E 80 C9 C5     C	
-633	       D5 CD A9 F7           C	
-634	 0C6A  D1 C1 79 FE 12 3E     C	        DB      0D1H,0C1H,079H,0FEH,012
-	 	 	 	H,03EH,012H,028H,01AH,02AH,078H,0FAH,001H,038H,
-	 	 	 	000H,009H
-635	       12 28 1A 2A 78 FA     C	
-636	       01 38 00 09           C	
-637	 0C7A  EB D5 01 24 00 ED     C	        DB      0EBH,0D5H,001H,024H,000
-	 	 	 	H,0EDH,0B0H,0AFH,012H,0E1H,07EH,0FEH,03FH,020H,
-	 	 	 	002H,036H
-638	       B0 AF 12 E1 7E FE     C	
-639	       3F 20 02 36           C	
-640	 0C8A  00 3E 11 11 38 00     C	        DB      000H,03EH,011H,011H,038
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-19
+638	       20 02 36 00 3E 11     C	
+639	       11 38 00 CD           C	
+640	 0C8A  FD F2 FE FF CA 87     C	        DB      0FDH,0F2H,0FEH,0FFH,0CA
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-19
 
 
 
-	 	 	 	H,000H,0CDH,0EEH,0F2H,0FEH,0FFH,0CAH,078H,0F3H,
-	 	 	 	02AH,078H
-641	       CD EE F2 FE FF CA     C	
-642	       78 F3 2A 78           C	
-643	 0C9A  FA 01 7D 00 09 5E     C	        DB      0FAH,001H,07DH,000H,009
-	 	 	 	H,05EH,023H,056H,023H,07EH,0EBH,0CDH,04CH,0F9H,
-	 	 	 	0CDH,05BH
-644	       23 56 23 7E EB CD     C	
-645	       4C F9 CD 5B           C	
-646	 0CAA  F9 2A 78 FA 01 61     C	        DB      0F9H,02AH,078H,0FAH,001
-	 	 	 	H,061H,000H,009H,0CDH,0BAH,0F9H,0C3H,077H,0F3H,
-	 	 	 	0F5H,0E5H
-647	       00 09 CD BA F9 C3     C	
-648	       77 F3 F5 E5           C	
-649	 0CBA  2A 84 FA 54 5D 13     C	        DB      02AH,084H,0FAH,054H,05D
-	 	 	 	H,013H,036H,0E5H,001H,07FH,000H,0EDH,0B0H,0EDH,
-	 	 	 	05BH,084H
-650	       36 E5 01 7F 00 ED     C	
-651	       B0 ED 5B 84           C	
-652	 0CCA  FA AF 12 13 E1 01     C	        DB      0FAH,0AFH,012H,013H,0E1
-	 	 	 	H,001H,00BH,000H,0EDH,0B0H,006H,014H,012H,013H,
-	 	 	 	010H,0FCH
-653	       0B 00 ED B0 06 14     C	
-654	       12 13 10 FC           C	
-655	 0CDA  F1 2A 84 FA 11 0F     C	        DB      0F1H,02AH,084H,0FAH,011
-	 	 	 	H,00FH,000H,019H,077H,0C9H,037H,0F2H,037H,0F2H,
-	 	 	 	008H,0FAH
-656	       00 19 77 C9 37 F2     C	
-657	       37 F2 08 FA           C	
-658	 0CEA  17 FA 1F FA 28 FA     C	        DB      017H,0FAH,01FH,0FAH,028
-	 	 	 	H,0FAH,02EH,0FAH,034H,0FAH,016H,0FAH,048H,0FAH,
-	 	 	 	016H,0FAH
-659	       2E FA 34 FA 16 FA     C	
-660	       48 FA 16 FA           C	
-661	 0CFA  16 FA 16 FA 4C FA     C	        DB      016H,0FAH,016H,0FAH,04C
-	 	 	 	H,0FAH,04CH,0FAH,03AH,0FAH,04FH,0FAH,0C5H,0D5H,
-	 	 	 	0E5H,0CDH
-662	       4C FA 3A FA 4F FA     C	
-663	       C5 D5 E5 CD           C	
-664	 0D0A  E3 EB 3E 00 30 01     C	        DB      0E3H,0EBH,03EH,000H,030
-	 	 	 	H,001H,03DH,0E1H,0D1H,0C1H,0C9H,0C5H,0D5H,0E5H,
-	 	 	 	0CDH,000H
-665	       3D E1 D1 C1 C9 C5     C	
-666	       D5 E5 CD 00           C	
-667	 0D1A  EC 18 F4 C5 D5 E5     C	        DB      0ECH,018H,0F4H,0C5H,0D5
-	 	 	 	H,0E5H,079H,0CDH,00EH,0ECH,018H,0EBH,0E5H,021H,
-	 	 	 	03EH,0D0H
-668	       79 CD 0E EC 18 EB     C	
-669	       E5 21 3E D0           C	
-670	 0D2A  18 10 E5 21 42 D0     C	        DB      018H,010H,0E5H,021H,042
-	 	 	 	H,0D0H,018H,00AH,0E5H,021H,062H,0D0H,018H,004H,
-	 	 	 	0E5H,021H
-671	       18 0A E5 21 62 D0     C	
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-20
+	 	 	 	H,087H,0F3H,02AH,019H,0FBH,001H,07DH,000H,009H,
+	 	 	 	05EH,023H
+641	       F3 2A 19 FB 01 7D     C	
+642	       00 09 5E 23           C	
+643	 0C9A  56 23 7E EB CD 45     C	        DB      056H,023H,07EH,0EBH,0CD
+	 	 	 	H,045H,0F9H,0CDH,054H,0F9H,02AH,019H,0FBH,001H,
+	 	 	 	061H,000H
+644	       F9 CD 54 F9 2A 19     C	
+645	       FB 01 61 00           C	
+646	 0CAA  09 CD B3 F9 C3 86     C	        DB      009H,0CDH,0B3H,0F9H,0C3
+	 	 	 	H,086H,0F3H,0F5H,0E5H,02AH,025H,0FBH,054H,05DH,
+	 	 	 	013H,036H
+647	       F3 F5 E5 2A 25 FB     C	
+648	       54 5D 13 36           C	
+649	 0CBA  E5 01 7F 00 ED B0     C	        DB      0E5H,001H,07FH,000H,0ED
+	 	 	 	H,0B0H,0EDH,05BH,025H,0FBH,0AFH,012H,013H,0E1H,
+	 	 	 	001H,00BH
+650	       ED 5B 25 FB AF 12     C	
+651	       13 E1 01 0B           C	
+652	 0CCA  00 ED B0 06 14 12     C	        DB      000H,0EDH,0B0H,006H,014
+	 	 	 	H,012H,013H,010H,0FCH,0F1H,02AH,025H,0FBH,011H,
+	 	 	 	00FH,000H
+653	       13 10 FC F1 2A 25     C	
+654	       FB 11 0F 00           C	
+655	 0CDA  19 77 C9 40 F2 40     C	        DB      019H,077H,0C9H,040H,0F2
+	 	 	 	H,040H,0F2H,001H,0FAH,010H,0FAH,018H,0FAH,021H,
+	 	 	 	0FAH,027H
+656	       F2 01 FA 10 FA 18     C	
+657	       FA 21 FA 27           C	
+658	 0CEA  FA 2D FA 0F FA 41     C	        DB      0FAH,02DH,0FAH,00FH,0FA
+	 	 	 	H,041H,0FAH,00FH,0FAH,00FH,0FAH,00FH,0FAH,045H,
+	 	 	 	0FAH,045H
+659	       FA 0F FA 0F FA 0F     C	
+660	       FA 45 FA 45           C	
+661	 0CFA  FA 33 FA 48 FA C5     C	        DB      0FAH,033H,0FAH,048H,0FA
+	 	 	 	H,0C5H,0D5H,0E5H,0CDH,009H,0FBH,03EH,000H,030H,
+	 	 	 	001H,03DH
+662	       D5 E5 CD 09 FB 3E     C	
+663	       00 30 01 3D           C	
+664	 0D0A  E1 D1 C1 C9 C5 D5     C	        DB      0E1H,0D1H,0C1H,0C9H,0C5
+	 	 	 	H,0D5H,0E5H,0CDH,00FH,0FBH,018H,0F4H,0C5H,0D5H,
+	 	 	 	0E5H,079H
+665	       E5 CD 0F FB 18 F4     C	
+666	       C5 D5 E5 79           C	
+667	 0D1A  CD 0E EC 18 EB E5     C	        DB      0CDH,00EH,0ECH,018H,0EB
+	 	 	 	H,0E5H,021H,03EH,0D0H,018H,010H,0E5H,021H,042H,
+	 	 	 	0D0H,018H
+668	       21 3E D0 18 10 E5     C	
+669	       21 42 D0 18           C	
+670	 0D2A  0A E5 21 62 D0 18     C	        DB      00AH,0E5H,021H,062H,0D0
+	 	 	 	H,018H,004H,0E5H,021H,085H,0D0H,0D5H,0C5H,079H,
+	 	 	 	0CDH,04DH
+671	       04 E5 21 85 D0 D5     C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-20
 
 
 
-672	       18 04 E5 21           C	
-673	 0D3A  85 D0 D5 C5 79 CD     C	        DB      085H,0D0H,0D5H,0C5H,079
-	 	 	 	H,0CDH,04DH,0EBH,0C1H,0D1H,0E1H,0C9H,021H,000H,
-	 	 	 	000H,0C9H
-674	       4D EB C1 D1 E1 C9     C	
-675	       21 00 00 C9           C	
-676	 0D4A  3E 01 C9 60 69 C9     C	        DB      03EH,001H,0C9H,060H,069
-	 	 	 	H,0C9H,048H,000H,003H,007H,000H,0AFH,000H,03FH,
-	 	 	 	000H,0C0H
-677	       48 00 03 07 00 AF     C	
-678	       00 3F 00 C0           C	
-679	 0D5A  00 10 00 00 00 00     C	        DB      000H,010H,000H,000H,000
+672	       C5 79 CD 4D           C	
+673	 0D3A  EB C1 D1 E1 C9 21     C	        DB      0EBH,0C1H,0D1H,0E1H,0C9
+	 	 	 	H,021H,000H,000H,0C9H,03EH,001H,0C9H,060H,069H,
+	 	 	 	0C9H,048H
+674	       00 00 C9 3E 01 C9     C	
+675	       60 69 C9 48           C	
+676	 0D4A  00 03 07 00 AF 00     C	        DB      000H,003H,007H,000H,0AF
+	 	 	 	H,000H,03FH,000H,0C0H,000H,010H,000H,000H,000H,
+	 	 	 	000H,000H
+677	       3F 00 C0 00 10 00     C	
+678	       00 00 00 00           C	
+679	 0D5A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
 	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
 	 	 	 	000H,000H
 680	       00 00 00 00 00 00     C	
 681	       00 00 00 00           C	
-682	 0D6A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-683	       00 00 00 00 00 00     C	
-684	       00 00 00 00           C	
-685	 0D7A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-686	       00 00 00 00 00 00     C	
-687	       00 00 00 00           C	
-688	 0D8A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-689	       00 00 00 00 00 00     C	
-690	       00 00 00 00           C	
-691	 0D9A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-692	       00 00 00 00 00 00     C	
-693	       00 00 00 00           C	
-694	 0DAA  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-695	       00 00 00 00 00 00     C	
-696	       00 00 00 00           C	
-697	 0DBA  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-698	       00 00 00 00 00 00     C	
-699	       00 00 00 00           C	
-700	 0DCA  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
-	 	 	 	000H,000H
-701	       00 00 00 00 00 00     C	
-702	       00 00 00 00           C	
-703	 0DDA  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	1-21
+682	 0D6A  00 00 00 00 00 3A     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,03AH,014H,0F1H,0B7H,020H,066H,0CDH,0E6H,0FAH,
+	 	 	 	020H,011H
+683	       14 F1 B7 20 66 CD     C	
+684	       E6 FA 20 11           C	
+685	 0D7A  21 97 FE ED 5B 1B     C	        DB      021H,097H,0FEH,0EDH,05B
+	 	 	 	H,01BH,0F1H,001H,000H,001H,0EDH,0B0H,0AFH,032H,
+	 	 	 	015H,0FBH
+686	       F1 01 00 01 ED B0     C	
+687	       AF 32 15 FB           C	
+688	 0D8A  C9 CD 6C ED C0 2A     C	        DB      0C9H,0CDH,06CH,0EDH,0C0
+	 	 	 	H,02AH,004H,0D0H,011H,0EEH,0FFH,019H,038H,0FDH,
+	 	 	 	07DH,0C6H
+689	       04 D0 11 EE FF 19     C	
+690	       38 FD 7D C6           C	
+691	 0D9A  13 FE 12 30 3A 5F     C	        DB      013H,0FEH,012H,030H,03A
+	 	 	 	H,05FH,016H,000H,021H,0F8H,0F0H,019H,03AH,017H,
+	 	 	 	0F1H,047H
+692	       16 00 21 F8 F0 19     C	
+693	       3A 17 F1 47           C	
+694	 0DAA  7E 32 17 F1 2A 1B     C	        DB      07EH,032H,017H,0F1H,02A
+	 	 	 	H,01BH,0F1H,0E5H,0C5H,021H,097H,0FEH,022H,01BH,
+	 	 	 	0F1H,0CDH
+695	       F1 E5 C5 21 97 FE     C	
+696	       22 1B F1 CD           C	
+697	 0DBA  6C ED C1 E1 22 1B     C	        DB      06CH,0EDH,0C1H,0E1H,022
+	 	 	 	H,01BH,0F1H,078H,032H,017H,0F1H,020H,012H,02AH,
+	 	 	 	004H,0D0H
+698	       F1 78 32 17 F1 20     C	
+699	       12 2A 04 D0           C	
+700	 0DCA  23 22 17 FB 3A 15     C	        DB      023H,022H,017H,0FBH,03A
+	 	 	 	H,015H,0F1H,032H,016H,0FBH,03EH,001H,032H,015H,
+	 	 	 	0FBH,0AFH
+701	       F1 32 16 FB 3E 01     C	
+702	       32 15 FB AF           C	
+703	 0DDA  C9 CD E6 FA CC 02     C	        DB      0C9H,0CDH,0E6H,0FAH,0CC
+	 	 	 	H,002H,0FBH,0C3H,06CH,0EDH,03AH,015H,0FBH,0B7H,
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-21
 
 
 
+	 	 	 	028H,013H
+704	       FB C3 6C ED 3A 15     C	
+705	       FB B7 28 13           C	
+706	 0DEA  3A 15 F1 21 16 FB     C	        DB      03AH,015H,0F1H,021H,016
+	 	 	 	H,0FBH,0BEH,0C0H,02AH,004H,0D0H,0EDH,05BH,017H,
+	 	 	 	0FBH,0B7H
+707	       BE C0 2A 04 D0 ED     C	
+708	       5B 17 FB B7           C	
+709	 0DFA  ED 52 C9 F6 01 C9     C	        DB      0EDH,052H,0C9H,0F6H,001
+	 	 	 	H,0C9H,0F5H,0AFH,032H,015H,0FBH,0F1H,0C9H,0CDH,
+	 	 	 	002H,0FBH
+710	       F5 AF 32 15 FB F1     C	
+711	       C9 CD 02 FB           C	
+712	 0E0A  C3 E3 EB CD 02 FB     C	        DB      0C3H,0E3H,0EBH,0CDH,002
+	 	 	 	H,0FBH,0C3H,000H,0ECH,000H,000H,000H,000H,000H,
 	 	 	 	000H,000H
-704	       00 00 00 00 00 00     C	
-705	       00 00 00 00           C	
-706	 0DEA  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
-	 	 	 	H,000H,000H,000H,000H,000H
-707	       00 00 00 00           C	
-708	 	 	 	 	
-709	 0DF4	 	 	 	CODE    ENDS
-710	 	 	 	 	        END     BEGIN
+713	       C3 00 EC 00 00 00     C	
+714	       00 00 00 00           C	
+715	 0E1A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+716	       00 00 00 00 00 00     C	
+717	       00 00 00 00           C	
+718	 0E2A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+719	       00 00 00 00 00 00     C	
+720	       00 00 00 00           C	
+721	 0E3A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+722	       00 00 00 00 00 00     C	
+723	       00 00 00 00           C	
+724	 0E4A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+725	       00 00 00 00 00 00     C	
+726	       00 00 00 00           C	
+727	 0E5A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+728	       00 00 00 00 00 00     C	
+729	       00 00 00 00           C	
+730	 0E6A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+731	       00 00 00 00 00 00     C	
+732	       00 00 00 00           C	
+733	 0E7A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H,000H,000H,000H,
+	 	 	 	000H,000H
+734	       00 00 00 00 00 00     C	
+735	       00 00 00 00           C	
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	1-22
 
- The Microsoft MACRO Assembler             11-08-<6    	PAGE	Symbols
+
+
+736	 0E8A  00 00 00 00 00 00     C	        DB      000H,000H,000H,000H,000
+	 	 	 	H,000H,000H,000H,000H,000H,000H
+737	       00 00 00 00 00        C	
+738	 	 	 	 	
+739	 0E95	 	 	 	CODE    ENDS
+740	 	 	 	 	        END     BEGIN
+
+ The Microsoft MACRO Assembler             11-16-<6    	PAGE	Symbols
 	 	 	 	-1
 
 
@@ -1161,7 +1215,7 @@ Segments and groups:
 
 	 	N a m e	 	 	Size	align	combine	class
 
-CODE . . . . . . . . . . . . . .	0DF4	PARA  	NONE	
+CODE . . . . . . . . . . . . . .	0E95	PARA  	NONE	
 
 Symbols:            
 

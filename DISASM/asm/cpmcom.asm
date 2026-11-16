@@ -19,7 +19,7 @@
 ;     COMMAND.COM 1.17H  ->  THIS PROGRAM (8086, START)
 ;       ->  TRAP 1Ch, BP = linear address of the header at 041Ah:
 ;           Z86.SYS's T_CPML (volume 2) checks the header's 7 addresses
-;           and copies the 2506-byte image to ENDBIOS (F12Ch, over COLD)
+;           and copies the 2667-byte image to ENDBIOS (F12Ch, over COLD)
 ;       ->  open the program, read it over the image (STAGE, 0400h on),
 ;           build FCB1 / FCB2 / TAIL (PARMS)
 ;       ->  TRAP 1Ch, BP = 0: JP ENDBIOS = CPMZ80's T_CPM (volume 3):
@@ -67,7 +67,7 @@
 ;  (nasm -O0 -f bin, tools/roundtrip.sh).  Every instruction matches
 ;  the MASM listing ../symbols/x86/CPM.LST; every label is at the
 ;  address CPM.COM.sym gives.  The header at 041Ah was checked against
-;  ../symbols/z80/Z86.SYS.sym, and the 2506 bytes after it are
+;  ../symbols/z80/Z86.SYS.sym, and the 2667 bytes after it are
 ;  bin/CPMZ80.BIN, byte for byte (volume 3), included here with incbin.
 ;  The four error messages and the CP/M runs are exercised by
 ;  test_fdd86.py groups 6 and 7 on the emulated FDD3000.  On real
@@ -77,9 +77,10 @@
 ;  disk: verified on one machine.  Which program, and the error paths,
 ;  are not recorded.
 ;
-;  FILE:    CPM.COM, 3316 bytes (2026-11-08 build; the shipped one was 3286)
-;  MD5:     1c52ad31ae2edb8d70a39e77a857a9ed
-;  SHA256:  4e45e24109f3ae8147b3b08e3faa8bf87bc4e7ef6f665ed3e0d6d28bd133db3c
+;  FILE:    CPM.COM, 3477 bytes (2026-11-16 build: the Z80 part's open fix
+;           and read-ahead; 3316 on 2026-11-08, the shipped one 3286)
+;  MD5:     49bc340d6186d0c24cb7d140f15a1013
+;  SHA256:  22f9657d52840df5493c19144768dc361869a6bf126489e3271b983e795e3764
 ;  SOURCE:  ../project/MSDOS/poc/CPM.ASM (MASM 1.10), with CPMZ80.INC
 ;           (z86.py cpmz80(): header + CPMZ80.ASM's code) by build.py
 ;
@@ -517,7 +518,7 @@ STKTOP:
 Z80:
 STAGE:
 Z80_LEN:
-	dw Z80_CODE_END-Z80_CODE	; 09CAh = 2506 bytes of code to copy
+	dw Z80_CODE_END-Z80_CODE	; 0A6Bh = 2667 bytes of code to copy
 Z80_SYMS:
 	dw NEXT		; D83Bh  must equal Z86.SYS NEXT
 	dw JPHL		; EB4Dh  must equal Z86.SYS JPHL

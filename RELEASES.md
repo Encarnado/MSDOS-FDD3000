@@ -18,6 +18,23 @@ boot it.
   (as for receiving). A lone CAN answering a block is taken as a NAK.
 - TERM XMODEM: receiving, TERM waits 10 s for each block once the
   transfer has started (it was 3 s; the 'C' / NAK start-up keeps 3 s).
+- CPM.COM: an open no longer writes a directory record to the program's
+  DMA (CP/M 2.2's BDOS leaves it alone). TMX COBOL's compiler keeps
+  unwritten output there while it opens files, and failed with "LABEL
+  DEFINED TWICE".
+
+**Faster**
+- CPM.COM reads one sector ahead below DOS while a CP/M program runs:
+  each sector read from the disk also reads the next one on the track as
+  it passes, so DOS's next one-sector read needs no turn of the disk. On
+  a real FDD3000, TMX COBOL compiling LOAN went from 2 min 15 s to 1 min
+  46 s and REVERSI from 3 min 24 s to 2 min 38 s. Z86.SYS is unchanged;
+  CPM.COM's record buffer is 6 records instead of 8 to make room, so the
+  program's memory is unchanged.
+
+**Tested**
+- `test_fdd86.py` group 10: TMX COBOL's native compiler under CPM.COM
+  (skipped when TMX COBOL is not installed).
 
 ## v1.0-rc1 (2026-11-08): release candidate
 

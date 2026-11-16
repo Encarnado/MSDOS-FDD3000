@@ -1,7 +1,7 @@
 ;==============================================================================
 ;  MS-DOS 1.25 ON THE TIMEX FDD3000  --  THE DISASSEMBLIES  --  3/10
 ;  CPMZ80.BIN - CPM.COM's Z80 part: a CP/M 2.2 BDOS and BIOS over MS-DOS
-;  (Z80, 2506 bytes, runs at F12Ch over Z86.SYS's COLD)
+;  (Z80, 2667 bytes, runs at F12Ch over Z86.SYS's COLD)
 ;==============================================================================
 ;
 ;  ROLE.  `CPM program [arguments]` runs a CP/M 2.2 program natively on
@@ -13,7 +13,8 @@
 ;  the Z80 BIOS's console code, file calls by swapping DOS back in and
 ;  running one INT 21h on the 8086 interpreter.  DOS 1.25's FCB calls
 ;  are CP/M's (same numbers, same first 32 bytes of FCB); the rest is
-;  translation, plus a 1 KB buffer that batches 8 records per swap.
+;  translation, plus a 768-byte buffer that batches 6 records per swap
+;  and a one-sector read-ahead under the BIOS's disk reads (RAHEAD).
 ;
 ;  WHERE IT SITS IN THE RUN CHAIN
 ;     COMMAND.COM  ->  CPM.COM (8086, volume 6): TRAP 1Ch with BP = its
@@ -27,12 +28,16 @@
 ;       which resets the disks and exits to COMMAND
 ;  Inside CPM.COM the image sits at file offset 32Ah behind a 16-byte
 ;  header at 31Ah (30Ch / 2FCh in the shipped CPM.COM, before its
-;  2026-11-08 read check): the length (09CAh) and the Z86.SYS addresses it was
+;  2026-11-08 read check): the length (0A6Bh; 09CAh before the
+;  2026-11-16 read-ahead) and the Z86.SYS addresses it was
 ;  assembled against, NEXT D83Bh, JPHL EB4Dh, PEEKEY EBE3h, GETKEY
 ;  EC00h, CONOUT EC0Eh, DCSP F12Ah, ENDBIOS F12Ch (BIOS.ASM's CPMSYM).
 ;  Trap 1Ch refuses to copy an image whose header differs ("CPM.COM does
-;  not match Z86.SYS").  At run time the 1 KB buffer BUF follows the
-;  image at FAF6h-FEF5h; the Z80 stack keeps FF00h-FFFFh.
+;  not match Z86.SYS").  At run time the 768-byte buffer BUF follows
+;  the image at FB97h-FE96h, and RABUF, the sector read ahead, at
+;  FE97h-FF96h; the Z80 stack keeps FFA0h-FFFFh.  While the program
+;  runs, the BIOS's sector call at SIOCALL (Z86.SYS ED29h) is patched to
+;  RAHEAD; CPEXIT puts SECTIO back.
 ;
 ;  KEY FINDINGS OF THIS DISASSEMBLY (notes/cpmz80_findings.md)
 ;   - BDOSE switches to the Z80 stack above the 8086 memory (SHIMSP):
@@ -72,13 +77,13 @@
 ;
 ;  VERIFICATION.  Reassembles BYTE-IDENTICAL to bin/CPMZ80.BIN with
 ;  Wijnen z80asm v1.8 (tools/roundtrip.sh).  The image equals CPM.COM
-;  from file offset 32Ah to its end (2026-11-08 CPM.COM); the header was
+;  from file offset 32Ah to its end (2026-11-16 CPM.COM); the header was
 ;  checked against ../symbols/z80/Z86.SYS.sym.  Every instruction
 ;  matches the build listing ../symbols/z80/CPMZ80.lst.
 ;
-;  FILE:    CPMZ80.BIN, 2506 bytes
-;  MD5:     f4d8c6cec8c7962e19c87e522de87240
-;  SHA256:  7d94cfd8e0c0298bfa9f3c84ec4d263311eb0e9bd8cd692cf964616660a80377
+;  FILE:    CPMZ80.BIN, 2667 bytes
+;  MD5:     3d52892ac4303b0b202a8820d6d31419
+;  SHA256:  4c7f52a2bbe44f6aa8e2d362b8a6597309b2ddcdf355574ac6d91c86976273ee
 ;  SOURCE:  ../project/MSDOS/poc/CPMZ80.ASM (z86.py cpmz80(), build.py
 ;           CPMZ80.INC)
 ;
@@ -135,6 +140,19 @@ GETKEY:		equ	0EC00h		; A = next key, waiting for one
 CONOUT:		equ	0EC0Eh		; A to the terminal (CBIOS's link send)
 DCSP:		equ	0F12Ah		; Z80 SP saved by DOSCALL for trap 1Dh
 
+; ---- the BIOS's disk layer, for the read-ahead (not in the header) ----
+SIOCALL:	equ	0ED29h		; DLOOP's CALL SECTIO: RAHEAD patches its
+					;   operand (SIOCALL+1) while a program runs
+SECTIO:		equ	0ED6Ch		; one sector, DSEC on the current track,
+					;   to / from (DADDR); NZ: failed
+SKEW:		equ	0F0F8h		; logical sector in a track -> sector ID
+					;   (2:1 interleave: 0 2 4 .. 16 1 3 .. 17)
+DWRITE:		equ	0F114h		; 0: reading, else writing
+DDRIVE:		equ	0F115h		; the drive of the transfer
+DSEC:		equ	0F117h		; sector ID for SECTIO
+DADDR:		equ	0F11Bh		; buffer for SECTIO
+SPT:		equ	18		; sectors per track
+
 ; =====================================================================
 ;                    LAYOUT CONSTANTS (CPMZ80.ASM's header)
 ; =====================================================================
@@ -162,7 +180,8 @@ PDTA:		equ	60h		; DOS's DTA (128 bytes)
 PBIOS:		equ	100h		; BIOS jump table, (0001h) = P+103h
 PSTK:		equ	200h		; 8086 SP: DOS pushes about 26 bytes below
 PSIZE:		equ	200h		; the whole P area
-NBUF:		equ	8		; records in BUF (1 KB)
+NBUF:		equ	6		; records in BUF (768 bytes; 8 before the
+					;   read-ahead took 256 for RABUF)
 
 ; ---- counts ----
 REGS_SAVED:	equ	42		; REGS bytes kept in SAVREG (AX..STEP2)
@@ -220,6 +239,9 @@ DIR_SIZE:	equ	28		; directory entry: file size (as boot.asm)
 ; the program, SAVE + SWLEN below the top of CPM.COM's memory.
 ; =====================================================================
 T_CPM:
+	ld	hl,RAHEAD	; the BIOS's sector reads go through RAHEAD
+	ld	(SIOCALL+1),hl	;   while the program runs (CPEXIT undoes it)
+	call	RAOFF		; nothing read ahead yet
 	ld	hl,REGS		; CPM.COM's 8086 state: the template for every
 	ld	de,SAVREG	;   DOSCALL, and what CPEXIT puts back
 	ld	bc,REGS_SAVED	; AX..STEP2, the flags' high half included
@@ -358,6 +380,8 @@ T_CPM_CLR_PAGE0:			;   256 turns) (src: TC4)
 CPEXIT:
 	ld	sp,(SHIMSP)	; the trap's frame, wherever the program was
 	call	FLUSH		; pending buffered writes to the file
+	ld	hl,SECTIO	; the BIOS's sector call as it was:
+	ld	(SIOCALL+1),hl	;   no read-ahead under DOS's own commands
 	call	XCHGA		; DOS and CPM.COM back at 0000h
 	ld	hl,SAVREG	; CPM.COM's 8086 registers ...
 	ld	de,REGS		;   (the last DOSCALL left DOS's in REGS)
@@ -556,7 +580,7 @@ BDOSE_RET:				; (src: BD1)
 	ret			; to the program, after its CALL 5
 
 ; ---------------------------------------------------------------------
-; BDTAB - the 41 BDOS functions, by CP/M 2.2 number (F325h)
+; BDTAB - the 41 BDOS functions, by CP/M 2.2 number (F334h)
 ; ---------------------------------------------------------------------
 BDTAB:
 	defw	CPEXIT, F_CIN, F_COUT, F_RDR	; 0 System Reset (warm boot),
@@ -615,7 +639,7 @@ RETA:
 ; ^S / ^P - neither is done here.
 ; =====================================================================
 F_CIN:
-	call	GETKEY		; A = the key (waits; a key PEEKEY took first
+	call	KGET		; A = the key (waits; a key PEEKEY took first
 	push	af		;   comes out of KBUF)
 	cp	20h		; printable: echo it
 	call	nc,OUTCH	; (OUTCH keeps the column right)
@@ -668,10 +692,10 @@ F_DIO:
 	call	CONOUT		; raw output: COL not kept
 	jr	F_ZERO		; A = 0
 F_DIO_IN:				; (src: DIO1)
-	call	PEEKEY		; CF=1: a key is there (kept in KBUF)
+	call	KPEEK		; CF=1: a key is there (kept in KBUF)
 	ld	a,0		; (LD keeps CF) none: 0
 	jr	nc,RETA		; A = 0, no key
-	call	GETKEY		; take the key PEEKEY saw
+	call	KGET		; take the key PEEKEY saw
 	jr	RETA		; A = the key
 
 ; F_GIOB / F_SIOB - BDOS 7 / 8: the IOBYTE at 0003h, read or set.  It
@@ -698,7 +722,7 @@ F_PRT:
 ; link cannot look at a key without taking it, so PEEKEY takes it and
 ; keeps it in KBUF for the next GETKEY.
 F_CST:
-	call	PEEKEY		; CF=1: a key
+	call	KPEEK		; CF=1: a key
 	ld	a,0		; no key: 0
 	jr	nc,RETA		; A = 0
 	dec	a		; a key: FFh
@@ -712,6 +736,7 @@ F_VER:
 ; =====================================================================
 ; F_RST - BDOS 13, Reset Disk System;  F_SEL - BDOS 14, Select Disk
 ; ---------------------------------------------------------------------
+; Both drop the sector read ahead (RAOFF): a new disk may be in.
 ; Reset: pending writes out, DMA back to 0080h, DOS 0Dh (which writes
 ; DOS's dirty buffer and FATs), then select drive A, as CP/M 2.2 does.
 ; Select: E = drive (0 = A).  The drive goes to CPDSK and (0004h) and
@@ -720,6 +745,7 @@ F_VER:
 ; a drive DOS is not on (CP/M would stop with "Bdos Err On x: Select").
 ; =====================================================================
 F_RST:
+	call	RAOFF		; no sector read ahead survives a reset
 	call	FLUSH		; the buffered records first
 	ld	hl,TBUFF	; DMA = 0080h
 	ld	(DMAADR),hl	; (where CP/M's reset leaves it)
@@ -727,6 +753,7 @@ F_RST:
 	call	DOSX		; (DOS in and out: DOSX)
 	ld	e,0		; then drive A
 F_SEL:
+	call	RAOFF		; nor a select
 	push	de		; FLUSH loses DE
 	call	FLUSH		; the file in BUF belongs to the old drive
 	pop	de		; E = the drive
@@ -786,7 +813,7 @@ F_RDL:
 	ld	b,0		; nothing typed yet
 F_RDL_KEY:				; (src: RL1)
 	push	bc		; GETKEY loses BC
-	call	GETKEY		; next key
+	call	KGET		; next key
 	pop	bc		; B, C: count and max
 	pop	hl		; HL -> count, and put back
 	push	hl		; (the count pointer stays on the stack)
@@ -926,11 +953,11 @@ OUTCH_SEND:				; (src: OC7)
 ; S1 = 0, and except for open / delete / make / rename (DOS sets or
 ; ignores it) the record size 128 goes where CP/M keeps S2 and RC.
 ; After the call FBACK copies DOS's position, random record and its own
-; state back, with S2 = 0 and the RC that CP/M would show.  An open also
-; leaves a directory record at the DMA (DIRENT), as the source says
-; CP/M's BDOS does (provisional for open: CP/M 2.2's BDOS copies the
-; directory record to the DMA for a search; for an open it is not
-; established here).
+; state back, with S2 = 0 and the RC that CP/M would show.  An open
+; leaves the DMA alone, as CP/M 2.2's BDOS does (it copies a directory
+; record there for a search only): TMX COBOL's compiler keeps output it
+; has not written yet in its DMA buffer while it opens files.  (Before
+; 2026-11-16 an open wrote a DIRENT record there, which broke it.)
 ; The 33 / 34 / 40 branches below (DMADTA, PADZ, DTADMA, F_FCB_RDERR,
 ; F_FCB_WRERR) only see R2 <> 0, a record past 8 MB that DOS rejects
 ; before moving data: they are the pre-BUF random I/O, now vestigial.
@@ -973,19 +1000,7 @@ F_FCB_CALL:				; (src: FF4)
 	ld	(FRES),a	; DOS's code
 	call	SCRFCB		; DOS's FCB back to the program's: position,
 	call	FBACK		;   random record, DOS's state; S2, RC
-	ld	a,(CPFN)	; an open that found the file: its directory
-	cp	15		;   record at the DMA
-	jr	nz,F_FCB_RRD	; not an open
-	ld	a,(FRES)	; found?
-	or	a		; (0: found)
-	jr	nz,F_FCB_RRD	; no: no record
-	ld	hl,(UFCB)	; A = the RC FBACK just set
-	ld	de,FCB_RC	; -> RC
-	add	hl,de
-	ld	a,(hl)		; A = RC
-	ld	hl,(UFCB)	; HL -> the program's name (wildcards and all:
-	inc	hl		;   the name DOS matched is not copied back)
-	call	DIRENT		; directory record at the DMA
+					;   (an open: the DMA is left alone)
 F_FCB_RRD:				; (src: FF5)
 	ld	a,(CPFN)	; a random read: the record to the DMA
 	cp	33		;   (vestigial, see above)
@@ -1040,8 +1055,9 @@ F_FCB_WRERR:				; (src: FR7)
 ; =====================================================================
 ; THE RECORD BUFFER - sequential and random reads and writes
 ; ---------------------------------------------------------------------
-; BUF (FAF6h, after the image) holds NBUF = 8 records of one file, so
-; one DOS swap moves up to 8 records (ASM TX went from 25 s to 9.7 s).
+; BUF (FB97h, after the image) holds NBUF = 6 records of one file, so
+; one DOS swap moves up to 6 records (8 until the read-ahead took 256
+; bytes for RABUF; with 8, ASM TX went from 25 s to 9.7 s).
 ;
 ;   BMODE 0  empty.
 ;   BMODE 1  read-ahead: BUF holds BCNT records from record BPOS of the
@@ -1745,7 +1761,7 @@ F_SRCH_CALL:				; (src: FS1)
 
 ; ---------------------------------------------------------------------
 ; DIRENT - a CP/M directory record at the DMA, as CP/M's BDOS leaves it
-; after a search (and, per the source, an open): entry 0 = user 0, the
+; after a search (not after an open): entry 0 = user 0, the
 ; 11-byte name at HL, EX S1 S2 0, RC = A, allocation all 0; entries 1-3
 ; empty (E5h).  Corrupts all registers.
 ; ---------------------------------------------------------------------
@@ -1779,7 +1795,7 @@ DIRENT_ZERO:				; (src: FS2)
 	ret
 
 ; =====================================================================
-; BIOSV - the CP/M BIOS entries (F9E6h); T_CPM makes P+100h a JP to
+; BIOSV - the CP/M BIOS entries (F9DFh); T_CPM makes P+100h a JP to
 ; each.  (0001h) = P+103h, so programs find the vector at (0001h) - 3.
 ; =====================================================================
 BIOSV:
@@ -1804,7 +1820,7 @@ B_CONST:
 	push	bc		; the BIOS routines use BC DE HL
 	push	de
 	push	hl
-	call	PEEKEY		; CF=1: a key (kept for CONIN)
+	call	KPEEK		; CF=1: a key (kept for CONIN)
 	ld	a,0		; none: 0
 	jr	nc,BIOS_POPRET	; none: 0
 	dec	a		; FFh
@@ -1818,7 +1834,7 @@ B_CONIN:
 	push	bc		; (kept for the program)
 	push	de
 	push	hl
-	call	GETKEY		; A = the key, waiting for it
+	call	KGET		; A = the key, waiting for it
 	jr	BIOS_POPRET	; A = the key
 B_CONOUT:
 	push	bc		; (kept for the program)
@@ -1887,6 +1903,130 @@ ALLOCV:
 					;   disk as free (176 bits fit in 22 bytes)
 
 ; =====================================================================
+; RAHEAD - the BIOS's sector call while a program runs (SIOCALL)
+; ---------------------------------------------------------------------
+; Entry:  from Z86.SYS's DLOOP in place of SECTIO, for one sector of a
+;         DOS disk transfer: DSEC = its sector ID on the current track,
+;         (DADDR) = the buffer, DWRITE, DDRIVE; R_DX = the logical
+;         sector (the 8086's DX, which DLOOP steps).
+; Exit:   as SECTIO: Z = done, NZ = failed (DLOOP retries).
+;
+; DOS reads one sector per call, about 50 ms apart, and with the 2:1
+; interleave the next logical sector has passed the head by then: each
+; read waits most of a 200 ms turn.  So a read from the disk also reads
+; the next logical sector on the same track, two slots on, into RABUF
+; as it passes, and a read of that sector is a 256-byte copy.  A write
+; to it drops it (the copy would be stale); so do a key read (KPEEK,
+; KGET: the disk may have been changed while the program waited), BDOS
+; 13 and 14, and the program's end (the next T_CPM starts empty).  On a
+; real FDD3000 TMX COBOL compiles about 22% faster; under the emulator
+; (no rotation) it is a little slower.
+; =====================================================================
+RAHEAD:
+	ld	a,(DWRITE)	; a write?
+	or	a
+	jr	nz,RAW		; yes: through to the disk
+	call	RAHIT		; the sector read ahead?
+	jr	nz,RAMISS	; no: from the disk
+	ld	hl,RABUF	; yes: RABUF -> the BIOS's buffer
+	ld	de,(DADDR)
+	ld	bc,256		; one sector
+	ldir
+	xor	a		; Z: done; RABUF is used up
+	ld	(RAVAL),a
+	ret
+RAMISS:
+	call	SECTIO		; the sector asked for
+	ret	nz		; failed: DLOOP retries
+	ld	hl,(R_DX)	; HL = logical sector MOD 18 - 18:
+	ld	de,-SPT		;   subtract 18 until it goes below 0
+RAMOD:					; (src: RA1)
+	add	hl,de
+	jr	c,RAMOD		; (CF: no borrow yet)
+	ld	a,l		; A = sector in the track - 18
+	add	a,SPT+1		; + 19: the next one's place in the track
+	cp	SPT		; past the track's end?
+	jr	nc,RADONE	; yes: on the next track, not read ahead
+	ld	e,a		; DE = its place
+	ld	d,0
+	ld	hl,SKEW		; -> its sector ID
+	add	hl,de
+	ld	a,(DSEC)	; B = DSEC, kept for DLOOP
+	ld	b,a
+	ld	a,(hl)		; the next sector's ID
+	ld	(DSEC),a
+	ld	hl,(DADDR)	; DADDR, kept for DLOOP
+	push	hl
+	push	bc
+	ld	hl,RABUF	; read it into RABUF
+	ld	(DADDR),hl
+	call	SECTIO		; (it comes round two slots later)
+	pop	bc
+	pop	hl
+	ld	(DADDR),hl	; the BIOS's buffer and sector back
+	ld	a,b		; (LD keeps the flags: SECTIO's Z / NZ)
+	ld	(DSEC),a
+	jr	nz,RADONE	; not read: no matter, nothing kept
+	ld	hl,(R_DX)	; RABUF holds logical sector R_DX + 1 ...
+	inc	hl
+	ld	(RALOG),hl
+	ld	a,(DDRIVE)	; ... of this drive
+	ld	(RADRV),a
+	ld	a,1		; valid
+	ld	(RAVAL),a
+RADONE:
+	xor	a		; Z: the sector asked for was read
+	ret
+RAW:
+	call	RAHIT		; writing over the sector read ahead?
+	call	z,RAOFF		; yes: drop it
+	jp	SECTIO		; the write itself (SECTIO's RET is ours)
+
+; RAHIT - Z if RABUF holds logical sector R_DX of drive DDRIVE.
+; Corrupts A, DE, HL.
+RAHIT:
+	ld	a,(RAVAL)	; anything there?
+	or	a
+	jr	z,RAHIT_NO	; no
+	ld	a,(DDRIVE)	; the same drive?
+	ld	hl,RADRV
+	cp	(hl)
+	ret	nz		; no: NZ
+	ld	hl,(R_DX)	; the same sector?
+	ld	de,(RALOG)
+	or	a		; (CF = 0 for SBC)
+	sbc	hl,de		; Z: yes
+	ret
+RAHIT_NO:				; (src: RAH1)
+	or	1		; NZ
+	ret
+
+; RAOFF - drop the sector read ahead.  Keeps every register and flag
+; (KPEEK's CF and the callers' A).
+RAOFF:
+	push	af
+	xor	a
+	ld	(RAVAL),a	; RABUF holds nothing
+	pop	af
+	ret
+
+; KPEEK / KGET - PEEKEY and GETKEY, dropping the sector read ahead
+; first: a program waiting for a key may be waiting for a disk change.
+KPEEK:
+	call	RAOFF
+	jp	PEEKEY		; (PEEKEY's RET is ours)
+KGET:
+	call	RAOFF
+	jp	GETKEY
+
+RAVAL:
+	defb	0		; 1: RABUF holds a sector
+RADRV:
+	defb	0		; its drive
+RALOG:
+	defw	0		; its logical sector
+
+; =====================================================================
 ;                              VARIABLES
 ; =====================================================================
 PAGE:
@@ -1947,6 +2087,8 @@ SAVREG:
 	defs	42		; CPM.COM's REGS (REGS_SAVED bytes)
 BSHAD:
 	defs	37		; DOS's FCB for BUF's run (DFCB_LEN bytes)
-CPMEND:					; FAF6h: the end of the image
+CPMEND:					; FB97h: the end of the image
 BUF:	equ	$		; NBUF records, not in CPM.COM
-BUFEND:	equ	BUF+NBUF*128	; FEF6h: z86.py checks it is below FF00h
+BUFEND:	equ	BUF+NBUF*128	; FE97h
+RABUF:	equ	BUFEND		; the sector read ahead (RAHEAD)
+RAEND:	equ	RABUF+256	; FF97h: z86.py checks it is by FFA0h

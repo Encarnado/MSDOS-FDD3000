@@ -34,6 +34,11 @@
    INT 14h (set up in PC and PS/2 form, send, receive, time-out, status)
    and INT 17h from a small program; PIP to LST: and PUN: and from RDR:
    under CPM.COM, against the same under CP/M with the same model.
+9. MODE.COM: shows and sets the serial ports, and refuses bad parameters.
+10. TMX COBOL's native compiler (~/Claude/Disks-Timex/tmxcobol; skipped
+    without it) under CPM.COM: passes 1-3 compile the five examples, each
+    .COM the same as tmxcobol.py's but for the zeros to a whole record, and
+    HELLO runs. An open must leave the DMA alone: pass 2 has data there.
 
 Prints the Z80 T-states of each step, now with the console and disk code.
 
@@ -468,6 +473,45 @@ def mbasic():
     print('  ' + ' | '.join(ours))
 
 
+TMXCOBOL = os.path.expanduser('~/Claude/Disks-Timex/tmxcobol')
+COBEX = ('HELLO', 'LOAN', 'PAYROLL', 'REVERSEN', 'REVERSI')
+
+
+def cobol():
+    print('10. TMX COBOL under CPM.COM')
+    if not os.path.isdir(TMXCOBOL):
+        print('  skipped: no %s' % TMXCOBOL)
+        return
+    import tempfile
+    sys.path.insert(0, TMXCOBOL)
+    import tmxcobol
+    rd = lambda *p: open(os.path.join(*p), 'rb').read()
+    b = test_z86.B
+    files = [(f, rd(b, f)) for f in ('COMMAND.COM', 'CPM.COM')]
+    files += [('COBOL.CPM', rd(TMXCOBOL, 'native', 'COBOL.COM'))]
+    files += [(f, rd(TMXCOBOL, 'native', f)) for f in ('COBOL2.OVL', 'COBOL3.OVL')]
+    files += [('RUNTIME.LIB', rd(TMXCOBOL, 'RUNTIME.LIB'))]
+    files += [(n + '.CBL', rd(TMXCOBOL, 'examples', n + '.CBL')) for n in COBEX]
+    d = mkfat.make(files, rd(b, 'IOFDD.SYS'), rd(b, 'MSDOS.SYS'))
+    m = booted([d])
+    for n in COBEX:
+        t0 = m.tstates
+        out = step(m, 'CPM COBOL %s\r' % n, limit=2_000_000_000)
+        check(out.rstrip().endswith('A:') and '?' not in out, 'CPM COBOL %s: %r' % (n, out[-300:]))
+        print('  CPM COBOL %-9s %5.1f s at 4 MHz' % (n, (m.tstates - t0) / 4e6))
+    got = mkfat.files(m.disks[0])
+    with tempfile.TemporaryDirectory() as tmp:
+        for n in COBEX:
+            ref = rd(tmxcobol.compile_file(os.path.join(TMXCOBOL, 'examples', n + '.CBL'),
+                                           os.path.join(tmp, n + '.COM'), quiet=True)[0])
+            ref += bytes(-len(ref) % 128)
+            check(got.get(n + '.COM') == ref, '%s.COM differs from tmxcobol.py\'s' % n)
+    print('  %s.COM: the same as tmxcobol.py\'s' % '.COM, '.join(COBEX))
+    out = step(m, 'CPM HELLO\r', limit=200_000_000)
+    check('HELLO FROM COBOL ON' in out and out.rstrip().endswith('A:'), 'CPM HELLO: %r' % out)
+    print('  CPM HELLO: ' + out.split('\n')[1].strip())
+
+
 def main():
     session()
     two_drives()
@@ -478,6 +522,7 @@ def main():
     mbasic()
     serial()
     mode()
+    cobol()
     print('FAILED: %d' % len(FAILS) if FAILS else 'all ok')
     sys.exit(1 if FAILS else 0)
 

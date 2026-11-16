@@ -58,8 +58,9 @@ disk rotation.
 | EB46h-F12Ch | the BIOS: trap dispatcher, console, disk, serial traps, clock, PC ROM BIOS emulation |
 | F12Ch-F220h | `COLD`, the boot loader, needed only at boot |
 | F221h-FFFFh | free, and the Z80 stack from FFFFh down |
-| (CP/M program running) F12Ch-FAF5h | CPM.COM's Z80 part, loaded over `COLD` |
-| (CP/M program running) FAF6h-FEF5h | its 1 KB file buffer |
+| (CP/M program running) F12Ch-FB96h | CPM.COM's Z80 part, loaded over `COLD` |
+| (CP/M program running) FB97h-FE96h | its 768-byte file buffer |
+| (CP/M program running) FE97h-FF96h | its read-ahead sector |
 | (TERM running) F12Ch-FEB7h | TERM.COM's Z80 part, loaded over `COLD` (its buffers are in TERM.COM's memory) |
 
 The 8086 sees 0000h-CFFFh only. Segment arithmetic wraps within 64 KB
@@ -211,9 +212,13 @@ it works with one drive).
   **File calls** are translated to DOS 1.25 FCB calls with 128-byte
   records: for each one the Z80 part swaps DOS's memory back in, runs
   `INT 21h` on the interpreter from a stub (`CD 21 0F 1D`: INT 21h, then trap
-  1Dh back to Z80), and swaps out again (about 0.2 s). A 1 KB buffer of
-  8 records serves sequential and random reads (read-ahead) and writes
-  (write-behind) so most record calls need no DOS call.
+  1Dh back to Z80), and swaps out again (about 0.2 s). A 768-byte buffer
+  of 6 records serves sequential and random reads (read-ahead) and writes
+  (write-behind) so most record calls need no DOS call. Below DOS, each
+  sector read from the disk also reads the next one on the track into a
+  256-byte buffer as it passes, so DOS's next one-sector read needs no
+  turn of the disk (TMX COBOL compiles about 22% faster on a real
+  FDD3000).
 - Details that mattered: CP/M's random-record fields, record counts and
   extents (RC, S2) are translated; the last partial record is padded with
   ^Z; search results become CP/M directory records; DOS writes the drive

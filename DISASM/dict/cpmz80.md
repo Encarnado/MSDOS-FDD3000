@@ -7,6 +7,18 @@ assembly).
 
 ## Renamed labels
 
+### RAMOD — RAHEAD: the loop that takes the logical sector MOD 18
+- class: routine (local entry or loop)
+- addresses: cpmz80 FA97
+- aliases: RA1 (source)
+- status: verified (code + CPMZ80.ASM, 2026-11-16)
+
+### RAHIT_NO — RAHIT: nothing read ahead, NZ
+- class: routine (local entry or loop)
+- addresses: cpmz80 FAFF
+- aliases: RAH1 (source)
+- status: verified (code + CPMZ80.ASM, 2026-11-16)
+
 ### T_CPM_SEG_SHIFT — T_CPM: the loop that shifts P right 4 times to get SEGP
 - class: routine (local entry or loop)
 - addresses: cpmz80 F16E
@@ -434,3 +446,10 @@ assembly).
 - addresses: value 28
 - aliases: none (numeric in source)
 - status: verified (code + CPMZ80.ASM / CP/M 2.2 and DOS 1.25 FCB layouts)
+
+### SIOCALL, SECTIO, SKEW, DWRITE, DDRIVE, DSEC, DADDR, SPT — Z86.SYS's disk layer, imported for the read-ahead
+- class: equate
+- addresses: ED29, ED6C, F0F8, F114, F115, F117, F11B; SPT = 18
+- status: verified (Z86.SYS.sym, 2026-11-16)
+- notes: not in the trap-1Ch header, so not checked at load (as the REGS
+  fields and serial routines). RAHEAD writes SIOCALL+1.

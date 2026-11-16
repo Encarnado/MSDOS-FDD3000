@@ -95,7 +95,7 @@ A:CHKDSK
 | `test_term.py` | TERM.COM on `fdd86.py` against a Python VT100 model, with a host sending in real time: codes, random codes, keys, load and flow control, the log, XMODEM. |
 | `test_edit.py` | EDIT.COM on `fdd86.py`, checked after every step against a model of the terminal's screen and a Python model of the editing keys. |
 | `BDOSTEST.MAC` | M80 source of a CP/M program that prints the results of BDOS calls (random records, file size, search, rename, BIOS CONOUT), for the test. |
-| `test_fdd86.py` | The session on `fdd86.py` against `fddos.py` (screens and disk must match), plus two drives, write protect, a missing drive, booting (random RAM at power-on, unreadable boot tracks), FORMAT, CP/M programs and MBASIC under CPM.COM (against CP/M itself), the serial ports and MODE.COM. |
+| `test_fdd86.py` | The session on `fdd86.py` against `fddos.py` (screens and disk must match), plus two drives, write protect, a missing drive, booting (random RAM at power-on, unreadable boot tracks), FORMAT, CP/M programs and MBASIC under CPM.COM (against CP/M itself), the serial ports, MODE.COM, and TMX COBOL's compiler under CPM.COM (against tmxcobol.py). |
 
 ## Use
 
@@ -149,7 +149,7 @@ python3 test_fdd86.py
 python3 fdd86.py build/MSDOS.DSK
 ```
 
-- `test_fdd86.py` takes about 3 minutes.
+- `test_fdd86.py` takes about 6 minutes (TMX COBOL about 2.5 of them).
 - `test_edit.py` (EDIT.COM) takes about 1.5 minutes.
 - `test_term.py` (TERM.COM) takes about 10 minutes.
 - `fdd86.py` resets the FDD3000 model and boots the disk through the boot
@@ -253,9 +253,10 @@ Memory map of the FDD3000 while DOS runs:
 | F12Ch-F220h | the BIOS's `COLD`, needed only at boot |
 | F221h-FFFFh | free (3.5 KB), and the Z80 stack from FFFFh down |
 
-While a CP/M program runs, F12Ch-FAF5h (over `COLD`) holds CPM.COM's Z80
-part and FAF6h-FEF5h its 1 KB file buffer. The Z80 stack needs about 30
-bytes; `z86.py` checks that the buffer ends below FF00h. TERM.COM's Z80
+While a CP/M program runs, F12Ch-FB96h (over `COLD`) holds CPM.COM's Z80
+part, FB97h-FE96h its 768-byte file buffer and FE97h-FF96h its read-ahead
+sector. The Z80 stack needs about 30 bytes; `z86.py` checks that the
+read-ahead sector ends by FFA0h. TERM.COM's Z80
 part goes there too, F12Ch-FEB7h (its buffers are in the 8086's memory).
 
 D0FDh, at the end of the register page, holds `JP COLD`: the boot sector
@@ -387,19 +388,33 @@ lives. So:
   bytes of FCB. The rest is translation: record size 128 where CP/M has
   S2 and RC, the RC that CP/M programs expect, ^Z after the end of a
   file, and CP/M's return codes. CP/M's BDOS leaves the directory record
-  at the DMA after a search or an open, so this does too. DOS writes the
+  at the DMA after a search, so this does too; not after an open (TMX
+  CP/M 2.2 leaves the DMA alone there, and TMX COBOL's compiler keeps
+  output it has not written yet in its DMA buffer while it opens files). DOS writes the
   drive's number into an FCB it opens; CP/M doesn't, so that byte is not
   copied back (MBASIC's NAME compares it with the new name's 0). Byte 13
   (S1) is CP/M's to ignore and programs use it (PIP stores 7Ch there when
   it copies from a device), but to DOS it is the high byte of the block
   number: DOS gets 0 there, and the program's own byte stays.
 - **Buffering:** reads and writes, sequential and random, go through a
-  1 KB buffer (8 records of one file), so DOS is exchanged in once for up
-  to 8 records. Random ones count: MBASIC LOADs and SAVEs with random
+  768-byte buffer (6 records of one file), so DOS is exchanged in once for
+  up to 6 records. Random ones count: MBASIC LOADs and SAVEs with random
   reads and writes. A random write leaves the FCB's record number (R0-R2)
   as the program set it, as CP/M does; MBASIC counts in it. Any other
   file call writes the buffer out first. A write that fails there (disk
   full) is reported on the next write or the close.
+- **Read-ahead:** DOS reads one sector per BIOS call, about 50 ms apart,
+  and with the 2:1 interleave the next sector has passed the head by
+  then, so each read waits most of a turn. While a CP/M program runs,
+  CPM.COM points the BIOS's sector call (`SIOCALL`, in DLOOP) at its own
+  `RAHEAD`: a sector read from the disk also reads the next one on the
+  track, as it passes, into a 256-byte buffer in Z80 memory (FE97h-FF96h),
+  and a read of that sector takes it from there. A write to it, any key
+  read, a disk reset, a select disk and the program's end drop it (the
+  disk may have been changed); the end also puts the BIOS call back. Z86.SYS
+  is unchanged (`SIOCALL` is only a label), and so is program memory: the
+  6-record buffer pays for it. TMX COBOL on the real FDD3000: LOAN 2 min
+  15 s -> 1 min 46 s, REVERSI 3 min 24 s -> 2 min 38 s.
 - **Warm boot** (JP 0, BDOS 0, ^C on an empty input line) exchanges DOS
   and CPM.COM back and returns from the trap. CPM.COM resets the disks
   and exits to COMMAND, which reloads its transient part.
@@ -434,6 +449,24 @@ a random file (OPEN "R", FIELD, PUT, GET, LOF), a sequential one
 under CP/M: the saved files and the random file are byte-identical, and
 so is the program's output. As under CP/M, MBASIC reads the keyboard
 while a program runs, so keys typed ahead of an INPUT are lost.
+
+**TMX COBOL** (`~/Claude/Disks-Timex/tmxcobol`): its native compiler
+(COBOL.COM as `COBOL.CPM`, with COBOL2.OVL, COBOL3.OVL and RUNTIME.LIB)
+runs under CPM.COM: `CPM COBOL HELLO` writes HELLO.COM, a CP/M program
+(Z80 code) to run with `CPM HELLO`, not from the DOS prompt.
+`test_fdd86.py` group 10 compiles the five examples (36-76 s at 4 MHz
+each); every .COM is byte-identical to `tmxcobol.py`'s, but for the zeros
+to a whole record, and HELLO runs (TMX COBOL is not in this package;
+the group is skipped without it). On a real FDD3000 (a disk made by hand
+with this system, CPM.COM, EDIT, CHKDSK, the compiler and the examples)
+HELLO, LOAN and REVERSI compiled and ran; LOAN took 2 min 15 s and
+REVERSI 3 min 24 s, 2.7-2.9 times the emulator's. The Z80 runs at the
+emulator's speed (a timed loop takes the same 10 s on both); the
+difference is the drive, which the emulator does not model: about 155 ms
+more for each of the compiler's 579 and 805 sectors, close to a turn of
+the disk (200 ms) each. Hence the read-ahead (above): with it, 1 min 46 s
+and 2 min 38 s. The linker accepts programs up to
+DE00h, TMX CP/M's limit; under CPM.COM one must end below A106h.
 
 **Checked against CP/M itself.** `test_fdd86.py` group 6 runs the TMX
 CP/M disk's own ASM, LOAD, M80, L80 and PIP under CPM.COM, and the same

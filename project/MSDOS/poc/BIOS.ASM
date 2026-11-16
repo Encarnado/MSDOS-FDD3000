@@ -310,6 +310,7 @@ DV1:    INC B
         ADD HL,DE
         LD A,(HL)
         LD (DSEC),A
+SIOCALL:                        ; CPM.COM puts its read-ahead here (RAHEAD)
         CALL SECTIO
         JR NZ,DFAIL
         LD HL,(DADDR)

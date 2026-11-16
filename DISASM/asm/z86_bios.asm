@@ -574,6 +574,8 @@ DLOOP_DIV18:				; (src: DV1)
 	add	hl,de		; HL -> SKEW[remainder]
 	ld	a,(hl)		; the sector ID on the disk
 	ld	(DSEC),a	; for SECTIO
+SIOCALL:			; CPM.COM's Z80 part patches this CALL's operand to
+				;   its RAHEAD (read-ahead) while a CP/M program runs
 	call	SECTIO		; select, seek, transfer, retries
 	jr	nz,DFAIL	; A = status bits
 	ld	hl,(DADDR)
@@ -1606,8 +1608,8 @@ DCSP:
 ; ---------------------------------------------------------------------
 ; Everything from here to BIOSEND (COLD and its strings, F12Ch-F220h) is
 ; needed once, at boot.  Trap 1Ch copies CPM.COM's Z80 part here, over
-; it (DISASSEMBLY_GUIDE item 6: CPMZ80 runs at F12Ch-FAF5h, its buffer
-; to FEF5h, below the Z80 stack at FFxxh); so after the first CPM.COM
+; it (DISASSEMBLY_GUIDE item 6: CPMZ80 runs at F12Ch-FB96h, its buffers
+; to FF96h, below the Z80 stack at FFA0h); so after the first CPM.COM
 ; run these bytes are no longer COLD.
 ; =====================================================================
 ENDBIOS:

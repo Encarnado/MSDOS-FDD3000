@@ -27,7 +27,7 @@ and PSIZE are the author's (CPM.COM.sym), unchanged.
 
 ## New labels (header at 03FCh)
 
-### Z80_LEN — header word 0: length of the Z80 code (09CAh = 2506)
+### Z80_LEN — header word 0: length of the Z80 code (0A6Bh = 2667; 09CAh = 2506 before 2026-11-16)
 - class: variable
 - addresses: cpmcom 03FC (= Z80 = STAGE)
 - status: verified (code + Z86.SYS T_CPML + z86.py cpmz80())

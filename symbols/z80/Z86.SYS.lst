@@ -4278,6 +4278,7 @@ ED21  21 F8 F0                          LD HL,SKEW
 ED24  19                                ADD HL,DE
 ED25  7E                                LD A,(HL)
 ED26  32 17 F1                          LD (DSEC),A
+ED29                            SIOCALL:                        ; CPM.COM puts its read-ahead here (RAHEAD)
 ED29  CD 6C ED                          CALL SECTIO
 ED2C  20 1D                             JR NZ,DFAIL
 ED2E  2A 1B F1                          LD HL,(DADDR)
@@ -5048,7 +5049,7 @@ F221                            PDTA    EQU 60h                 ; DOS's DTA (128
 F221                            PBIOS   EQU 100h                ; BIOS jump table, (0001h) = P+103h
 F221                            PSTK    EQU 200h                ; 8086 stack (DOS uses about 26 bytes)
 F221                            PSIZE   EQU 200h
-F221                            NBUF    EQU 8                   ; records in BUF
+F221                            NBUF    EQU 6                   ; records in BUF (6: room for RABUF)
                                 
                                 
                                         END

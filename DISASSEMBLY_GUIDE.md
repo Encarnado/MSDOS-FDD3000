@@ -44,7 +44,7 @@ Conventions in `symbols/`:
    | `G80J`, `G81J`, `G83J` | `LD (G8xJ+1),A` | the same cores, for opcodes 80h / 81h / 83h |
    | `SHB2`, `SHW2: JP SHPG` | `LD (SHB2+1),A` | SHPG (D700h): 16-bit shifts at k*16, 8-bit at 128 + k*16 |
 
-6. **Overlays:** `CPMZ80.BIN` runs at F12Ch-FAF5h and `TERMZ80.BIN` at
+6. **Overlays:** `CPMZ80.BIN` runs at F12Ch-FB96h and `TERMZ80.BIN` at
    F12Ch-FEB7h, over the end of `Z86.SYS` (`COLD`, F12Ch-F220h), which is
    needed only at boot.
 7. **Code in data pages:** the serial routines sit in the unused end of
@@ -112,10 +112,14 @@ MWCHK D4C0h, FHOME D4D8h, FDTOUT D506h, I14RD D6EBh), I14X (F020h), and
 the RST 38h handler FDCINT (EDC9h; installed into 0038h at run time
 during disk transfers).
 
-### `binaries/z80/CPMZ80.BIN` (2 506 bytes): CPM.COM's Z80 part
+### `binaries/z80/CPMZ80.BIN` (2 667 bytes): CPM.COM's Z80 part
 
 - Runs at **F12Ch**; entry `T_CPM` at F12Ch (from trap 1Ch with BP = 0).
-  The buffer FAF6h-FEF5h follows it at run time (not in the file).
+  The record buffer FB97h-FE96h and the read-ahead sector FE97h-FF96h
+  follow it at run time (not in the file).
+- While a CP/M program runs it patches the operand of the BIOS's
+  `CALL SECTIO` at SIOCALL (ED29h, in DLOOP) to its RAHEAD, which reads
+  the next sector of the track ahead; CPEXIT puts SECTIO back.
 - Inside CPM.COM it sits at file offset 31Ah (address 041Ah in the .COM; 2FCh / 03FCh before the 2026-11-08 build)
   behind a 16-byte header: length (2 bytes), then the addresses of NEXT,
   JPHL, PEEKEY, GETKEY, CONOUT, DCSP, ENDBIOS in Z86.SYS (2 bytes each),
@@ -125,8 +129,8 @@ during disk transfers).
   others: see `CPMZ80.sym`, which lists both).
 - It builds, in a page just above the CP/M program (P), a `JP BDOSE` at
   P+06h, the 8086 stub `CD 21 0F 1D` at P+09h, two FCBs and a DTA, and at
-  P+100h a 17-entry CP/M BIOS jump table pointing into BIOSV (F9E5h).
-- BDOSE (F2FEh) dispatches BDOS functions through BDTAB (F324h, 41 DW
+  P+100h a 17-entry CP/M BIOS jump table pointing into BIOSV (F9DFh).
+- BDOSE (F30Eh) dispatches BDOS functions through BDTAB (F334h, 41 DW
   entries). LIST, PUNCH, READER and LISTST call the serial routines in
   Z86.SYS's register page.
 - Listing `symbols/z80/CPMZ80.lst`, symbols `CPMZ80.sym`.
@@ -157,7 +161,7 @@ All MASM 1.10 + LINK 2.00 + EXE2BIN; listings in `symbols/x86/`.
 | `MSDOS.SYS` (6 190 bytes) | 0060:0000 | its init, called far by IO.SYS | Microsoft's MS-DOS 1.25 kernel (MSDOS.ASM with STDDOS.ASM options). `MSDOS.LST` is the full listing; the source is in Microsoft's repository. |
 | `COMMAND.COM` (4 879 bytes) | .COM (DOS sets CS = PSP, IP = 100h) | 0100h | Microsoft's COMMAND 1.17; it relocates its transient part to the top of memory. `COMMAND.LST` has its segments; offsets in the listing are per segment. |
 | `FORMAT.COM` (1 735 bytes) | .COM | 0100h (`JMP START`) | Variables right after the jump. Trap `0F 1B` writes a track image built in the buffer after the program (offsets `VEROFF`, `FATOFF` etc. are relative to the label TRACK). |
-| `CPM.COM` (3 316 bytes) | .COM | 0100h | 8086 code and data to 0419h, then the CPMZ80 header and image (Z80 code: data to an 8086 disassembler). Traps `0F 1C`. |
+| `CPM.COM` (3 477 bytes) | .COM | 0100h | 8086 code and data to 0419h, then the CPMZ80 header and image (Z80 code: data to an 8086 disassembler). Traps `0F 1C`. |
 | `EDIT.COM` (4 720 bytes) | .COM | 0100h (`JMP START`) | 0103h: the ASCII signature `EDIT86`, then the editor's state words (BUFS, GAPS, GAPE, TEND, TOP, TOPLN, LINE, LEFT, CCOL, CROW, COLS, NR, W) and MODIF; strings and a 32-entry DW key table `CTAB` (indexed by control code, `JMP CTAB[BX]`) before `START`. Buffers and the text follow the label BUFFERS at the end (not in the file). No traps: console through INT 10h / INT 16h, files through INT 21h FCB calls. |
 | `TERM.COM` (6 679 bytes) | .COM | 0100h (`JMP START`) | Variables, the INIT parameter block `PBLK`, FCBs (LFCB log, XFCB XMODEM), the port and baud tables (as MODE.COM), messages; code from `START` (0518h). Traps `0F 1C` (load / call the Z80 part); INT 14h AH = F0h / F1h; INT 21h. From 0D7Bh the Z80 part (Z80 code: data to an 8086 disassembler); at run time the screen copy, ring, log buffer and XMODEM block are over it. |
 | `MODE.COM` (1 119 bytes) | .COM | 0100h (`JMP START`) | Variables (CHAN, MODEB, BAUDC), name tables (PORTS: 4 characters + channel; BAUDS: 16 x 6 characters, indexed by baud code; ABAUDS: 6 characters + code) and messages before `START`. Calls INT 14h with AH = F0h / F1h (the FDD3000 calls) and INT 21h; no traps. |

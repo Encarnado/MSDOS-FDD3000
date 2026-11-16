@@ -199,7 +199,7 @@ def cpmz80():
     z = code[syms['BIOSEND'] - 0xD000:]
     names = ('NEXT', 'JPHL', 'PEEKEY', 'GETKEY', 'CONOUT', 'DCSP', 'ENDBIOS')
     assert syms['CPMSYE'] - syms['CPMSYM'] == 2 * len(names)
-    assert syms['BUFEND'] <= 0xFF00, 'CPMZ80 runs into the Z80 stack'
+    assert syms['RAEND'] <= 0xFFA0, 'CPMZ80 runs into the Z80 stack'
     hdr = len(z).to_bytes(2, 'little') + b''.join(syms[n].to_bytes(2, 'little') for n in names)
     return hdr + z
 
